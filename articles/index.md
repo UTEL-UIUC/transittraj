@@ -24,3 +24,5 @@
   Trajectories](https://obrien-ben.github.io/transittraj/articles/paper_tspms.md):
 - [Transport Chicago 2026 Poster:
   Supplement](https://obrien-ben.github.io/transittraj/articles/tc26.md):
+- [Crash
+  Course](https://obrien-ben.github.io/transittraj/articles/transittraj-crash-course.md):

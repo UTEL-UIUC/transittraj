@@ -15,12 +15,10 @@ monotonic, invertible, and differentiable trajectory curves. By doing
 so, `transittraj` provides versatile and powerful tools to analyze
 transit system performance and support decision-making.
 
-![\`transittraj\` turns noisy GPS data (left) into a trajectory (right)
-meeting the four requirements discussed
-below](reference/figures/README-example2.png)
+![\`transittraj\` turns noisy GPS data (left) into a trajectory
+(right)](reference/figures/README-example2.png)
 
 `transittraj` turns noisy GPS data (left) into a trajectory (right)
-meeting the four requirements discussed below
 
 ## Package Overview
 
@@ -30,9 +28,7 @@ the route alignment, following [GTFS](https://gtfs.org/) shapes. The
 package then cleans the AVL and fits a continuous, monotonic,
 invertible, and differentiable spline representing each vehicle’s
 trajectory. Once fit, the trajectories can be used for interpolation
-(finding new points along the vehicle’s path, via
-[`predict()`](https://rdrr.io/r/stats/predict.html)) or visualization
-(via [`plot()`](https://rdrr.io/r/graphics/plot.default.html)).
+(finding new points along the vehicle’s path) or visualization.
 
 ![Overview of \`transittraj\`
 workflow](reference/figures/README-arch.png)
@@ -51,6 +47,11 @@ install.packages("transittraj")
 Check out the following vignettes to learn more about how to use
 `transittraj`:
 
+- [Crash
+  Course](https://utel-uiuc.github.io/transittraj/articles/transittraj-crash-course.html)
+  (available offline at
+  [`vignette("transittraj-crash-course")`](https://obrien-ben.github.io/transittraj/articles/transittraj-crash-course.md))
+
 - [Understanding Data
   Inputs](https://utel-uiuc.github.io/transittraj/articles/input-data-la.html)
 
@@ -63,9 +64,6 @@ Check out the following vignettes to learn more about how to use
   Trajectories](https://utel-uiuc.github.io/transittraj/articles/intro-trajectories-la.html)
   (available offline at
   [`vignette("intro-trajectories")`](https://obrien-ben.github.io/transittraj/articles/intro-trajectories.md))
-
-- [Application: Signal Delays in
-  Indianapolis](https://utel-uiuc.github.io/transittraj/articles/indygo-signals.html)
 
 For resources related to our academic paper and conference
 presentations, check out our [paper-related
