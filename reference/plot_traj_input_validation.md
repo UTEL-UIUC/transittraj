@@ -8,7 +8,13 @@ warned that interpolation may be time consuming. Internal function.
 ## Usage
 
 ``` r
-plot_traj_input_validation(trajectory, distance_df, has_inv)
+plot_traj_input_validation(
+  trajectory,
+  distance_df,
+  has_inv,
+  max_deriv,
+  plot_traj_speeds
+)
 ```
 
 ## Arguments
@@ -24,6 +30,14 @@ plot_traj_input_validation(trajectory, distance_df, has_inv)
 - has_inv:
 
   a boolean, does the traj object have inv fun?
+
+- max_deriv:
+
+  max deriv supported by traj
+
+- plot_traj_speeds:
+
+  a boolean, do we need speeds?
 
 ## Value
 

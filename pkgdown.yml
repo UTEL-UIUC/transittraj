@@ -4,17 +4,16 @@ pkgdown_sha: ~
 articles:
   articles/avl-data-workflow-la: avl-data-workflow-la.html
   avl-data-workflow: avl-data-workflow.html
-  articles/indygo-signals: indygo-signals.html
   articles/input-data-la: input-data-la.html
   articles/intro-trajectories-la: intro-trajectories-la.html
   intro-trajectories: intro-trajectories.html
   articles/paper_cleaning: paper_cleaning.html
+  articles/paper_evaluation: paper_evaluation.html
   articles/paper_intro: paper_intro.html
-  articles/paper_robustness: paper_robustness.html
+  articles/paper_mono: paper_mono.html
   articles/paper_tspms: paper_tspms.html
-  articles/tc26: tc26.html
   transittraj-crash-course: transittraj-crash-course.html
-last_built: 2026-12-18T18:55Z
+last_built: 2026-12-18T21:47Z
 urls:
   reference: https://obrien-ben.github.io/transittraj/reference
   article: https://obrien-ben.github.io/transittraj/articles

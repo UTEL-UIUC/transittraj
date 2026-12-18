@@ -15,7 +15,7 @@ and customized as desired."><meta property="og:image" content="https://obrien-be
 
     <a class="navbar-brand me-2" href="../index.html">transittraj</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -27,7 +27,7 @@ and customized as desired."><meta property="og:image" content="https://obrien-be
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
-    <li><a class="dropdown-item" href="../transittraj-crash-course.html">Crash Course</a></li>
+    <li><a class="dropdown-item" href="../articles/transittraj-crash-course.html">Crash Course</a></li>
     <li><a class="dropdown-item" href="../articles/input-data-la.html">Overview of Data</a></li>
     <li><a class="dropdown-item" href="../articles/avl-data-workflow-la.html">AVL Cleaning</a></li>
     <li><a class="dropdown-item" href="../articles/intro-trajectories-la.html">Intro to Trajectories</a></li>
@@ -35,7 +35,8 @@ and customized as desired."><meta property="og:image" content="https://obrien-be
     <li><a class="dropdown-item" href="../articles/paper_intro.html">Introduction</a></li>
     <li><a class="dropdown-item" href="../articles/paper_cleaning.html">AVL Cleaning Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/paper_tspms.html">Signal Performance Metrics</a></li>
-    <li><a class="dropdown-item" href="../articles/paper_robustness.html">Trajectory Accuracy</a></li>
+    <li><a class="dropdown-item" href="../articles/paper_evaluation.html">Data Quality &amp; Accuracy</a></li>
+    <li><a class="dropdown-item" href="../articles/paper_mono.html">Monotonic Enforcement</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -138,9 +139,10 @@ Default is <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-traj-color">traj_color<a class="anchor" aria-label="anchor" href="#arg-traj-color"></a></dt>
-<dd><p>Optional. A color string, or a dataframe mapping an
-attribute in <code>distance_df</code> or <code>trip_id_performed</code> in <code>trajectory</code> to a color.
-Must contain column <code>color</code>. Default is <code>"coral"</code>.</p></dd>
+<dd><p>Optional. A color string, a viridis color palette
+name (see <code>option</code> in <code>help("scale_color_viridis")</code>) for trajectory
+speeds, or a dataframe mapping an attribute in <code>distance_df</code> or <code>trajectory</code>
+to a color. Must contain column <code>color</code>. Default is <code>"coral"</code>.</p></dd>
 
 
 <dt id="arg-traj-type">traj_type<a class="anchor" aria-label="anchor" href="#arg-traj-type"></a></dt>
@@ -285,9 +287,15 @@ values in feature or trip column.</p></li>
 and the values in the mapping column should match the values in
 feature or trip column.</p></li>
 </ul><p>Note that if inputting <code>trajectory</code>, instead of <code>distance_df</code>,
-<code>traj_color</code> and <code>traj_type</code> can only be mapped to <code>trip_id_performed</code>.
+<code>traj_type</code> can only be mapped to <code>trip_id_performed</code>.
 If using <code>distance_df</code>, they may be mapped to any column in <code>distance_df</code>
 (e.g., vehicle or operator IDs).</p>
+<p>Finally, vehicle trajectories can also be colored by their speed (slope) by
+inputting a viridis color palette name to <code>traj_color</code>. See <code>option</code> under
+<code>help("scale_color_viridis")</code> for a list of valid inputs. If using a color
+palette with <code>trajectory</code>, your interpolating function must support at least
+one derivative; if using with <code>distance_df</code>, your dataframe must include
+a column <code>speed</code>.</p>
 </div>
 
     </div>
@@ -302,7 +310,7 @@ If using <code>distance_df</code>, they may be mapped to any column in <code>dis
 <span class="r-in"><span>                          distance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24556</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">my_dist_range</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">24000</span>, <span class="fl">25000</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Run function</span></span></span>
+<span class="r-in"><span><span class="co"># Run function: one color for trajectories</span></span></span>
 <span class="r-in"><span><span class="fu">plot_trajectory</span><span class="op">(</span>trajectory <span class="op">=</span> <span class="va">lineE_traj</span>,</span></span>
 <span class="r-in"><span>                feature_distances <span class="op">=</span> <span class="va">my_features</span>,</span></span>
 <span class="r-in"><span>                label_field <span class="op">=</span> <span class="st">"name"</span>,</span></span>
@@ -312,6 +320,17 @@ If using <code>distance_df</code>, they may be mapped to any column in <code>dis
 <span class="r-in"><span>                center_trajectories <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>                timestep <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_trajectory-1.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Run function: speed-colored trajectories</span></span></span>
+<span class="r-in"><span><span class="fu">plot_trajectory</span><span class="op">(</span>trajectory <span class="op">=</span> <span class="va">lineE_traj</span>,</span></span>
+<span class="r-in"><span>                feature_distances <span class="op">=</span> <span class="va">my_features</span>,</span></span>
+<span class="r-in"><span>                label_field <span class="op">=</span> <span class="st">"name"</span>,</span></span>
+<span class="r-in"><span>                label_alpha <span class="op">=</span> <span class="fl">0.8</span>,</span></span>
+<span class="r-in"><span>                distance_lims <span class="op">=</span> <span class="va">my_dist_range</span>,</span></span>
+<span class="r-in"><span>                traj_color <span class="op">=</span> <span class="st">"viridis"</span>,</span></span>
+<span class="r-in"><span>                center_trajectories <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
+<span class="r-in"><span>                timestep <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_trajectory-2.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

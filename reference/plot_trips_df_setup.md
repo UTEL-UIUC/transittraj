@@ -12,7 +12,8 @@ plot_trips_df_setup(
   timestep,
   distance_lims,
   center_vehicles,
-  convert_to_timezone
+  convert_to_timezone,
+  plot_traj_speeds
 )
 ```
 
@@ -45,6 +46,10 @@ plot_trips_df_setup(
 - convert_to_timezone:
 
   Should times be converted to timezones
+
+- plot_traj_speeds:
+
+  a boolean, do we need to plot trajectory speeds?
 
 ## Value
 

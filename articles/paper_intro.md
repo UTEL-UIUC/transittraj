@@ -55,28 +55,35 @@ the reader to replicate our analyses with their own data. The vignettes
 presented here are not intended as stand-alone articles; for a
 beginner-friendly introduction to `transittraj` with open sample data,
 check out our tutorial vignettes
-([`vignette("articles/input-data-la")`](https://obrien-ben.github.io/transittraj/articles/input-data-la.md)).
+([`vignette("transittraj-crash-course")`](https://obrien-ben.github.io/transittraj/articles/transittraj-crash-course.md)).
 
 We’ve split the code used in the paper into three vignettes:
 
 1.  [The AVL Cleaning
     Workflow](https://utel-uiuc.github.io/transittraj/articles/paper_cleaning.html).
     This vignette includes the code for the visualizations presented in
-    Section 2 (Package Architecture and Workflow) and the cleaning
-    results presented in Section 3 (Case Study).
+    Section 3 (Package Architecture and Workflow), the cleaning results
+    presented in Section 4 (Case Study), and the detailed benchmarking
+    results presented in Appendix B.
 
 2.  [Estimating Signal Performance Measures Using Reconstructed
     Trajectories](https://utel-uiuc.github.io/transittraj/articles/paper_tspms.html).
     This vignette includes all code used to estimate and visualize the
-    traffic signal performance measures presented in Section 3 (Case
-    Study).
+    traffic signal performance measures presented in Section 4 (Case
+    Study), as well as conduct the sensitivity analyses for our tuning
+    parameters in Appendix C.
 
-3.  [Evaluating the Robustness of Reconstructed
-    Trajectories](https://utel-uiuc.github.io/transittraj/articles/paper_robustness.html).
-    This vignette includes all code used to quantify and visualize the
-    error in reconstructed trajectories across various polling
-    frequencies and interpolating methodologies, as discussed in Section
-    4 (Robustness Check).
+3.  [Evaluating Data
+    Quality](https://utel-uiuc.github.io/transittraj/articles/paper_evaluation.html).
+    This vignette includes all code used to the quality of AVL data and
+    trajectories before and after the cleaning workflow, as discussed in
+    Section 5 (Data Quality Evaluation).
+
+4.  [Comparison of Monotonic Enforcement
+    Methods](https://utel-uiuc.github.io/transittraj/articles/paper_data_quality.html)
+    This vignette includes all code used to compare the data quality of
+    forward-stepping and bidirectional monotonic enforcement algorithms,
+    presented in Appendix A.
 
 Thorough discussions of the results are presented in our paper. In
 addition to the knit vignettes, the raw `Rmarkdown` files are available

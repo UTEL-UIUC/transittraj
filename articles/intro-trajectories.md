@@ -614,6 +614,5 @@ In this vignette we saw how we can easily fit an interpolating
 trajectory curve to our cleaned AVL data. We used this to interpolate
 for new time, distance, and speed points along the route. We also
 explored some ways we can plot and visualize the trajectories. Future
-vignettes
-([`vignette("articles/indygo-signals")`](https://obrien-ben.github.io/transittraj/articles/indygo-signals.md))
-explore real-world applications of trajectories.
+vignettes (`vignette("articles/indygo-signals")`) explore real-world
+applications of trajectories.

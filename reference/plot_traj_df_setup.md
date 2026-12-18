@@ -9,7 +9,14 @@ requested trips. Internal function.
 ## Usage
 
 ``` r
-plot_traj_df_setup(trajectory, has_inv, plot_trips, timestep, distance_lims)
+plot_traj_df_setup(
+  trajectory,
+  has_inv,
+  plot_trips,
+  timestep,
+  distance_lims,
+  plot_traj_speeds
+)
 ```
 
 ## Arguments
@@ -29,3 +36,7 @@ plot_traj_df_setup(trajectory, has_inv, plot_trips, timestep, distance_lims)
 - distance_lims:
 
   A vector of (minimum, maximum) distance to interpolate
+
+- plot_traj_speeds:
+
+  a boolean, do we need to find speeds of the traj?

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Crash Course on `transittraj` • transittraj</title>
+<title>Crash Course on Transit Trajectories • transittraj</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Crash Course on `transittraj`">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Crash Course on Transit Trajectories">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">transittraj</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,11 +34,11 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
+<li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
-    <li><a class="dropdown-item" href="../transittraj-crash-course.html">Crash Course</a></li>
+    <li><a class="dropdown-item" href="../articles/transittraj-crash-course.html">Crash Course</a></li>
     <li><a class="dropdown-item" href="../articles/input-data-la.html">Overview of Data</a></li>
     <li><a class="dropdown-item" href="../articles/avl-data-workflow-la.html">AVL Cleaning</a></li>
     <li><a class="dropdown-item" href="../articles/intro-trajectories-la.html">Intro to Trajectories</a></li>
@@ -46,7 +46,8 @@
     <li><a class="dropdown-item" href="../articles/paper_intro.html">Introduction</a></li>
     <li><a class="dropdown-item" href="../articles/paper_cleaning.html">AVL Cleaning Evaluation</a></li>
     <li><a class="dropdown-item" href="../articles/paper_tspms.html">Signal Performance Metrics</a></li>
-    <li><a class="dropdown-item" href="../articles/paper_robustness.html">Trajectory Accuracy</a></li>
+    <li><a class="dropdown-item" href="../articles/paper_evaluation.html">Data Quality &amp; Accuracy</a></li>
+    <li><a class="dropdown-item" href="../articles/paper_mono.html">Monotonic Enforcement</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -68,7 +69,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Crash Course on `transittraj`</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Crash Course on Transit Trajectories</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/UTEL-UIUC/transittraj/blob/main/vignettes/transittraj-crash-course.Rmd" class="external-link"><code>vignettes/transittraj-crash-course.Rmd</code></a></small>
@@ -257,6 +258,35 @@ allowing us to compare travel times through the stop.</p>
 <span>  label_alpha <span class="op">=</span> <span class="fl">0.9</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="transittraj-crash-course_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<p>Finally, by adding the name of a color palette to
+<code>traj_color</code>, <code>transittraj</code> will color the
+trajectories according to their speed, in distance units (here, meters)
+per second:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_trajectory.html">plot_trajectory</a></span><span class="op">(</span></span>
+<span>  <span class="co"># Data setup</span></span>
+<span>  trajectory <span class="op">=</span> <span class="va">lineE_traj</span>,</span>
+<span>  distance_lims <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">expo_dist</span> <span class="op">-</span> <span class="fl">300</span>,</span>
+<span>                    <span class="va">expo_dist</span> <span class="op">+</span> <span class="fl">300</span><span class="op">)</span>,</span>
+<span>  timestep <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  <span class="co"># Format trajectory</span></span>
+<span>  traj_color <span class="op">=</span> <span class="st">"viridis"</span>,</span>
+<span>  traj_alpha <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>  traj_width <span class="op">=</span> <span class="fl">0.6</span>,</span>
+<span>  center_trajectories <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="co"># Add features</span></span>
+<span>  feature_distances <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>name <span class="op">=</span> <span class="st">"Expo / USC"</span>,</span>
+<span>                                 distance <span class="op">=</span> <span class="va">expo_dist</span><span class="op">)</span>,</span>
+<span>  feature_type <span class="op">=</span> <span class="st">"longdash"</span>,</span>
+<span>  feature_color <span class="op">=</span> <span class="st">"grey40"</span>,</span>
+<span>  feature_width <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>  feature_alpha <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>  <span class="co"># Label features</span></span>
+<span>  label_field <span class="op">=</span> <span class="st">"name"</span>,</span>
+<span>  label_pos <span class="op">=</span> <span class="st">"right"</span>,</span>
+<span>  label_alpha <span class="op">=</span> <span class="fl">0.9</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><img src="transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level3">
 <h3 id="interpolation">Interpolation<a class="anchor" aria-label="anchor" href="#interpolation"></a>
@@ -272,7 +302,7 @@ trajectory through Expo/USC Station (via <code>distance_lims</code>) in
 half-second timesteps (via <code>timestep</code>). Using
 <code>deriv = c(0, 1)</code>, we estimate both position and speed at
 each new timepoint:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Set analysis timestep</span></span>
 <span><span class="va">expo_tstep</span> <span class="op">&lt;-</span> <span class="fl">0.5</span></span>
 <span></span>
@@ -299,7 +329,7 @@ each new timepoint:</p>
 (<code>deriv = 0</code>), and one for speed (<code>deriv = 1</code>).
 This can be easier to work with if we pivot the dataframe to one row/two
 columns for each timepoint:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lineE_expo_piv</span> <span class="op">&lt;-</span> <span class="va">lineE_expo</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>id_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"trip_id_performed"</span>, <span class="st">"event_timestamp"</span><span class="op">)</span>,</span>
 <span>              names_from <span class="op">=</span> <span class="st">"deriv"</span>, names_glue <span class="op">=</span> <span class="st">"interp_{.name}"</span>,</span>
@@ -321,7 +351,7 @@ columns for each timepoint:</p>
 example, below we estimate the time each trip is stationary at the
 station. We define a stopping threshold (3 mph), then count the number
 of points along the trajectory below this:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stop_cutoff</span> <span class="op">&lt;-</span> <span class="fl">1.34</span> <span class="co"># m/s ~ 3 mph</span></span>
 <span><span class="va">expo_stops</span> <span class="op">&lt;-</span> <span class="va">lineE_expo_piv</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Find points stopped</span></span>

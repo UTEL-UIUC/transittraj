@@ -1,4 +1,4 @@
-# Crash Course on \`transittraj\`
+# Crash Course on Transit Trajectories
 
 ## Introduction
 
@@ -212,6 +212,39 @@ plot_trajectory(
 ```
 
 ![](transittraj-crash-course_files/figure-html/unnamed-chunk-9-1.png)
+
+Finally, by adding the name of a color palette to `traj_color`,
+`transittraj` will color the trajectories according to their speed, in
+distance units (here, meters) per second:
+
+``` r
+
+plot_trajectory(
+  # Data setup
+  trajectory = lineE_traj,
+  distance_lims = c(expo_dist - 300,
+                    expo_dist + 300),
+  timestep = 1,
+  # Format trajectory
+  traj_color = "viridis",
+  traj_alpha = 0.8,
+  traj_width = 0.6,
+  center_trajectories = TRUE,
+  # Add features
+  feature_distances = data.frame(name = "Expo / USC",
+                                 distance = expo_dist),
+  feature_type = "longdash",
+  feature_color = "grey40",
+  feature_width = 0.8,
+  feature_alpha = 0.8,
+  # Label features
+  label_field = "name",
+  label_pos = "right",
+  label_alpha = 0.9
+)
+```
+
+![](transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png)
 
 ### Interpolation
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## transittraj 1.2.1
+
+*Release: 12/18/2026*
+
+- Addition of new “crash course” vignette, providing a brief overview of
+  `transittraj`’s features. Intended to complement other in-depth
+  vignettes to give users a quick overview of the package. See
+  [`vignette("transittraj-crash-course")`](https://obrien-ben.github.io/transittraj/articles/transittraj-crash-course.md).
+
+- [`plot_trajectory()`](https://obrien-ben.github.io/transittraj/reference/plot_trajectory.md)
+  can now color trajectories by their speed when `traj_color` is set to
+  a viridis color palette name. See
+  [`help("plot_trajectory")`](https://obrien-ben.github.io/transittraj/reference/plot_trajectory.md)
+  for more details.
+
+- Making README more brief.
+
 ## transittraj 1.2.0
 
 CRAN release: 2026-11-11
