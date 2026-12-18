@@ -70,14 +70,14 @@ navbar:
       text: Articles
       menu:
         - text: Tutorials
+        - text: Crash Course
+          href: transittraj-crash-course.html
         - text: Overview of Data
           href: articles/input-data-la.html
         - text: AVL Cleaning
           href: articles/avl-data-workflow-la.html
         - text: Intro to Trajectories
           href: articles/intro-trajectories-la.html
-        - text: Application to Signal Delays
-          href: articles/indygo-signals.html
         - text: Paper
         - text: Introduction
           href: articles/paper_intro.html

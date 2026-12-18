@@ -34,7 +34,7 @@ continuous, monotonic, invertible, and differentiable trajectory curves.
 By doing so, `transittraj` provides versatile and powerful tools to analyze
 transit system performance and support decision-making.
 
-``` {r, echo = FALSE, out.width = "100%", fig.align = "center", fig.cap = "`transittraj` turns noisy GPS data (left) into a trajectory (right) meeting the four requirements discussed below"}
+``` {r, echo = FALSE, out.width = "100%", fig.align = "center", fig.cap = "`transittraj` turns noisy GPS data (left) into a trajectory (right)"}
 knitr::include_graphics("man/figures/README-example2.png")
 ```
 
@@ -46,7 +46,7 @@ following [GTFS](https://gtfs.org/) shapes. The package then cleans the AVL
 and fits a continuous, monotonic, invertible, and differentiable spline
 representing each vehicle's trajectory. Once fit,
 the trajectories can be used for interpolation (finding new points along
-the vehicle's path, via `predict()`) or visualization (via `plot()`).
+the vehicle's path) or visualization.
 
 ``` {r, out.width = "80%", fig.cap = "Overview of `transittraj` workflow", fig.align = "center", echo = FALSE}
 knitr::include_graphics("man/figures/README-arch.png")
@@ -63,6 +63,8 @@ install.packages("transittraj")
 
 Check out the following vignettes to learn more about how to use `transittraj`:
 
+- [Crash Course](https://utel-uiuc.github.io/transittraj/articles/transittraj-crash-course.html) (available offline at `vignette("transittraj-crash-course")`)
+
 - [Understanding Data Inputs](https://utel-uiuc.github.io/transittraj/articles/input-data-la.html)
 
 - [The AVL Cleaning Workflow](https://utel-uiuc.github.io/transittraj/articles/avl-data-workflow-la.html)
@@ -70,8 +72,6 @@ Check out the following vignettes to learn more about how to use `transittraj`:
 
 - [Using Trajectories](https://utel-uiuc.github.io/transittraj/articles/intro-trajectories-la.html)
 (available offline at `vignette("intro-trajectories")`)
-
-- [Application: Signal Delays in Indianapolis](https://utel-uiuc.github.io/transittraj/articles/indygo-signals.html)
 
 For resources related to our academic paper and conference presentations, check out our [paper-related vignettes](https://utel-uiuc.github.io/transittraj/articles/paper_intro.html). Check out the latest updates at our
 [changelog](https://utel-uiuc.github.io/transittraj/news/index.html).

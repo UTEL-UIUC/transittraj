@@ -29,11 +29,10 @@ transit system performance and support decision-making.
 
 <div class="figure" style="text-align: center">
 
-<img src="man/figures/README-example2.png" alt="`transittraj` turns noisy GPS data (left) into a trajectory (right) meeting the four requirements discussed below" width="100%" />
+<img src="man/figures/README-example2.png" alt="`transittraj` turns noisy GPS data (left) into a trajectory (right)" width="100%" />
 <p class="caption">
 
 `transittraj` turns noisy GPS data (left) into a trajectory (right)
-meeting the four requirements discussed below
 </p>
 
 </div>
@@ -46,8 +45,7 @@ the route alignment, following [GTFS](https://gtfs.org/) shapes. The
 package then cleans the AVL and fits a continuous, monotonic,
 invertible, and differentiable spline representing each vehicle’s
 trajectory. Once fit, the trajectories can be used for interpolation
-(finding new points along the vehicle’s path, via `predict()`) or
-visualization (via `plot()`).
+(finding new points along the vehicle’s path) or visualization.
 
 <div class="figure" style="text-align: center">
 
@@ -70,6 +68,10 @@ install.packages("transittraj")
 Check out the following vignettes to learn more about how to use
 `transittraj`:
 
+- [Crash
+  Course](https://utel-uiuc.github.io/transittraj/articles/transittraj-crash-course.html)
+  (available offline at `vignette("transittraj-crash-course")`)
+
 - [Understanding Data
   Inputs](https://utel-uiuc.github.io/transittraj/articles/input-data-la.html)
 
@@ -80,9 +82,6 @@ Check out the following vignettes to learn more about how to use
 - [Using
   Trajectories](https://utel-uiuc.github.io/transittraj/articles/intro-trajectories-la.html)
   (available offline at `vignette("intro-trajectories")`)
-
-- [Application: Signal Delays in
-  Indianapolis](https://utel-uiuc.github.io/transittraj/articles/indygo-signals.html)
 
 For resources related to our academic paper and conference
 presentations, check out our [paper-related

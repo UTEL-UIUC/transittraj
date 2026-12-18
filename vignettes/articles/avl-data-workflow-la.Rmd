@@ -361,7 +361,7 @@ trip ID around 7:37, soon after which, data from the original trainset
 dropped out before returning shortly after 8:00. Because it's
 hard to tell what actually happened here, we should leave this trip out.
 
-# Step 4: Clean Outlier/Jumps
+# Step 4: Clean Outliers/Jumps
 
 GPS data, especially in urban areas, is noisy. Sometimes that noise manifests
 as a large instantaneous jump that does not match an points's surrounding
