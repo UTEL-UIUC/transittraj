@@ -2,6 +2,8 @@
 
 ## transittraj 1.2.0
 
+CRAN release: 2026-11-11
+
 *Release: 11/11/2026*
 
 - Redesign of monotonic position enforcement algorithm (via

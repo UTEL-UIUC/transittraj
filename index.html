@@ -86,36 +86,21 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h2 id="package-overview">Package Overview<a class="anchor" aria-label="anchor" href="#package-overview"></a>
+</h2>
+<p><code>transittraj</code> begins with two sources of input data following open standards: AVL, following <a href="https://tides-transit.org/main/" class="external-link">TIDES</a>; and the route alignment, following <a href="https://gtfs.org/" class="external-link">GTFS</a> shapes. The package then cleans the AVL and fits a continuous, monotonic, invertible, and differentiable spline representing each vehicle’s trajectory. Once fit, the trajectories can be used for interpolation (finding new points along the vehicle’s path, via <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>) or visualization (via <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>).</p>
+<div class="figure" style="text-align: center">
+<img src="reference/figures/README-arch.png" alt="Overview of `transittraj` workflow" width="80%"><p class="caption">
+Overview of <code>transittraj</code> workflow
+</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="getting-started">Getting Started<a class="anchor" aria-label="anchor" href="#getting-started"></a>
 </h2>
 <p>You can install <code>transittraj</code> from CRAN with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"transittraj"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="statement-of-need">Statement of Need<a class="anchor" aria-label="anchor" href="#statement-of-need"></a>
-</h2>
-<p>The primary goal of <code>transittraj</code> is to reconstruct transit vehicle <em>trajectories</em> from AVL data. A trajectory is a function which describes the one-dimensional position (i.e., the distance from a trip’s beginning) of a transit vehicle over time. Vehicle trajectories are incredibly powerful and versatile tools, and are widely used by traffic engineers and operations researchers in planning and system performance studies.</p>
-<p>Transit professionals, however, rarely have the opportunity to see detailed trajectories of their vehicles, and instead typically only receive finalized metrics – such as dwell times and segment-level travel times – from analytics platforms. If a practitioner wanted to apply trajectory fitting tools from parallel fields, they would likely encounter challenges: transit data adheres to unique formatting standards; very few open-source tools exist for handling transit vehicle location data; and, most importantly, common GPS processing techniques can oversmooth transit trajectories because AVL pings occur with the same frequency (15-30 seconds) as stop dwells, signal delays, and other stop-and-go cycles.</p>
-<p><code>transittraj</code> fills this gap by proposing a workflow with two main steps. The first is data cleaning, where we focus on correcting noise and errors in point observations. Second, we use cleaned position and speed measurements to fit an interpolating curve representing the vehicle’s trajectory. This curve has four important attributes:</p>
-<ul>
-<li><p><em>Continuous</em>: There should be no gaps in the trajectory for each trip.</p></li>
-<li><p><em>Monotonic</em>: The vehicle’s position should strictly increase.</p></li>
-<li><p><em>Invertible</em>: The trajectory should provide position as a function of time, or time as a function of position.</p></li>
-<li><p><em>Differentiable</em>: At any point on the curve, we should be able to interpolate for the speed of the vehicle.</p></li>
-</ul>
-<p><code>transittraj</code> aims to make these workflows as smooth and accessible as possible. We begin with data that adheres to industry standard data formats, including <a href="https://gtfs.org/" class="external-link">GTFS</a> and <a href="https://tides-transit.org/main/" class="external-link">TIDES</a>, and functions are flexible but avoid techniques which require complex tuning. Finally, we provide tools to visualize and apply fit trajectory curves.</p>
-<div class="figure" style="text-align: center">
-<img src="reference/figures/README-arch.png" alt="Overview of `transittraj` workflow" width="100%"><p class="caption">
-Overview of <code>transittraj</code> workflow
-</p>
-</div>
-<p>Check out the vignettes below to get started.</p>
-</div>
-<div class="section level2">
-<h2 id="getting-started-with-transittraj">Getting Started with <code>transittraj</code>
-<a class="anchor" aria-label="anchor" href="#getting-started-with-transittraj"></a>
-</h2>
 <p>Check out the following vignettes to learn more about how to use <code>transittraj</code>:</p>
 <ul>
 <li><p><a href="https://utel-uiuc.github.io/transittraj/articles/input-data-la.html" class="external-link">Understanding Data Inputs</a></p></li>

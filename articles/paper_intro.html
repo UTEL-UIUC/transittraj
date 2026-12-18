@@ -71,7 +71,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Academic Resources</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/UTEL-UIUC/transittraj/blob/v1.2.0/vignettes/articles/paper_intro.Rmd" class="external-link"><code>vignettes/articles/paper_intro.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/UTEL-UIUC/transittraj/blob/main/vignettes/articles/paper_intro.Rmd" class="external-link"><code>vignettes/articles/paper_intro.Rmd</code></a></small>
       <div class="d-none name"><code>paper_intro.Rmd</code></div>
     </div>
 
@@ -80,12 +80,49 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>Today’s public transit vehicles produce a large amount of automatic
-vehicle location (AVL) data. This data is very useful for planning and
-performance studies, but can be noisy, error-prone, and sparse. We
-present <code>transittraj</code>, an R package which cleans AVL point
-data and reconstructs continuous, differentiable, monotonic, and
-invertible vehicle trajectory functions.</p>
+<p>The primary goal of <code>transittraj</code> is to reconstruct
+transit vehicle <em>trajectories</em> from AVL data. A trajectory is a
+function which describes the one-dimensional position (i.e., the
+distance from a trip’s beginning) of a transit vehicle over time.
+Vehicle trajectories are incredibly powerful and versatile tools, and
+are widely used by traffic engineers and operations researchers in
+planning and system performance studies.</p>
+<p>Transit professionals, however, rarely have the opportunity to see
+detailed trajectories of their vehicles, and instead typically only
+receive finalized metrics – such as dwell times and segment-level travel
+times – from analytics platforms. If a practitioner wanted to apply
+trajectory fitting tools from parallel fields, they would likely
+encounter challenges: transit data adheres to unique formatting
+standards; very few open-source tools exist for handling transit vehicle
+location data; and, most importantly, common GPS processing techniques
+can oversmooth transit trajectories because AVL pings occur with the
+same frequency (15-30 seconds) as stop dwells, signal delays, and other
+stop-and-go cycles.</p>
+<p><code>transittraj</code> fills this gap by proposing a workflow with
+two main steps. The first is data cleaning, where we focus on correcting
+noise and errors in point observations. Second, we use cleaned position
+and speed measurements to fit an interpolating curve representing the
+vehicle’s trajectory. This curve has four important attributes:</p>
+<ul>
+<li><p><em>Continuous</em>: There should be no gaps in the trajectory
+for each trip.</p></li>
+<li><p><em>Monotonic</em>: The vehicle’s position should strictly
+increase.</p></li>
+<li><p><em>Invertible</em>: The trajectory should provide position as a
+function of time, or time as a function of position.</p></li>
+<li><p><em>Differentiable</em>: At any point on the curve, we should be
+able to interpolate for the speed of the vehicle.</p></li>
+</ul>
+<p><code>transittraj</code> aims to make these workflows as smooth and
+accessible as possible. We begin with data that adheres to industry
+standard data formats, including <a href="https://gtfs.org/" class="external-link">GTFS</a>
+and <a href="https://tides-transit.org/main/" class="external-link">TIDES</a>, and functions
+are flexible but avoid techniques which require complex tuning. Finally,
+we provide tools to visualize and apply fit trajectory curves.</p>
+</div>
+<div class="section level2">
+<h2 id="navigating-these-vignettes">Navigating these Vignettes<a class="anchor" aria-label="anchor" href="#navigating-these-vignettes"></a>
+</h2>
 <p>These vignettes provide code to support the <code>transittraj</code>
 paper (<a href="https://arxiv.org/abs/2608.31078" class="external-link">O’Brien and Lehe,
 2026</a>), including all data cleaning, analysis, and visualization
@@ -95,10 +132,6 @@ their own data. The vignettes presented here are not intended as
 stand-alone articles; for a beginner-friendly introduction to
 <code>transittraj</code> with open sample data, check out our tutorial
 vignettes (<code><a href="../articles/input-data-la.html">vignette("articles/input-data-la")</a></code>).</p>
-</div>
-<div class="section level2">
-<h2 id="navigating-these-vignettes">Navigating these Vignettes<a class="anchor" aria-label="anchor" href="#navigating-these-vignettes"></a>
-</h2>
 <p>We’ve split the code used in the paper into three vignettes:</p>
 <ol style="list-style-type: decimal">
 <li><p><a href="https://utel-uiuc.github.io/transittraj/articles/paper_cleaning.html" class="external-link">The
