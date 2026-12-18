@@ -1,4 +1,4 @@
-# Crash Course
+# Crash Course on \`transittraj\`
 
 ## Introduction
 
@@ -14,7 +14,7 @@ following line in your console:
 install.packages("transittraj")
 ```
 
-And we’ll load some of the packages we’ll be using:
+Now we’ll load some of the packages we’ll be using:
 
 ``` r
 
@@ -30,15 +30,16 @@ library(tidyr)
 [`vignette("articles/input-data-la")`](https://obrien-ben.github.io/transittraj/articles/input-data-la.md)
 
 `transittraj` requires two sources of input data: 1) AVL, and 2) route
-alignment. Beginning with AVL, the data should take the form of a TIDES
-`vehicle_locations.csv` table.
+alignment.
 
 ### AVL Data
 
-Our AVL table is stored as `lacmta_avl`. This includes both Line E and
-Line A, two light rail routes. `transittraj` is designed to work with
-one route and direction at a time; we’ll filter it to just the westbound
-Line E:
+Beginning with AVL, the data should take the form of a TIDES
+`vehicle_locations.csv` table. Our table is stored as `lacmta_avl`,
+which includes a handful of trips on the E and A light rail lines.
+`transittraj` is designed to work with an arbitrary number of trips
+following one route and one direction; for this example, we’ll filter
+the dataset to just the westbound Line E:
 
 ``` r
 
@@ -178,8 +179,9 @@ plot(lineE_traj)
 This doesn’t allow us much customization, however. For more detailed
 trajectory plots, we can use
 [`plot_trajectory()`](https://obrien-ben.github.io/transittraj/reference/plot_trajectory.md).
-Below we plot a corridor in Downtown LA, Flower St, just before Line E
-joins with Line A:
+Below we plot the trajectories through the Expo/USC stop south of
+downtown. We “center” the trajectories so they all enter the screen at
+the same time, allowing us to compare travel times through the stop.
 
 ``` r
 
@@ -214,12 +216,11 @@ plot_trajectory(
 ### Interpolation
 
 Interpolation finds new points along each trajectory, starting from
-either: 1) a distance (position along the route) of interested; 2) a
-timepoint of interest; or 3) distance bounds with a timestep between
-them. All implemented via
-[`predict()`](https://rdrr.io/r/stats/predict.html), these interpolation
-methods are the primary mechanisms through which you can formulate
-custom microscopic performance metrics.
+either: 1) a distance (position along the route) of interest; 2) a
+timepoint of interest; or 3) distance bounds with a timestep. All
+implemented via [`predict()`](https://rdrr.io/r/stats/predict.html),
+these interpolation methods are the primary mechanisms through which you
+can formulate custom microscopic performance metrics.
 
 To show one example, below we find new points along each trip’s
 trajectory through Expo/USC Station (via `distance_lims`) in half-second
