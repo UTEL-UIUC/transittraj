@@ -1,17 +1,19 @@
 ## Submission Details
 
-This is a minor package update. In this version we have:
+This is a package patch. In this version we have:
 
-* Changed the back-end algorithms and user-facing functionality of
-`make_monotonic()`. This includes:
+* Added new functionality to one user input, `traj_color`, for the
+`plot_trajectory()` function. This includes:
 
-  * Two new internal functions to support `make_monotonic()`.
-  
-  * A new user input, `direction`.
+  * One new internal functions to support `plot_trajectory()`.
   
   * Revised test suite for the new functionality.
+  
+* One short new vignette.
 
-* Incremented package version to 1.2.0.
+* Reduced length of README.
+
+* Incremented package version to 1.2.1.
 
 ## R CMD check results
 

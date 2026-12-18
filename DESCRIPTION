@@ -1,7 +1,7 @@
 Package: transittraj
 Title: Reconstruct and Visualize Transit Vehicle Trajectories
-Version: 1.2.0
-Date: 2026-11-11
+Version: 1.2.1
+Date: 2026-12-18
 Authors@R: c(
     person("Benjamin", "O'Brien",
         email = "obrienbenjaminj@gmail.com",
@@ -20,7 +20,6 @@ Description: Today's public transit vehicles produce a large amount of automatic
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 URL: https://utel-uiuc.github.io/transittraj/
 BugReports: https://github.com/UTEL-UIUC/transittraj/issues
 Imports: 
@@ -56,3 +55,4 @@ Config/Needs/website:
     vembedr
 Config/testthat/edition: 3
 Language: en-US
+Config/roxygen2/version: 8.1.2

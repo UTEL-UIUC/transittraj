@@ -4,7 +4,14 @@
 \alias{plot_traj_df_setup}
 \title{Sets up plotting DF is trajectory is provided.}
 \usage{
-plot_traj_df_setup(trajectory, has_inv, plot_trips, timestep, distance_lims)
+plot_traj_df_setup(
+  trajectory,
+  has_inv,
+  plot_trips,
+  timestep,
+  distance_lims,
+  plot_traj_speeds
+)
 }
 \arguments{
 \item{trajectory}{A trajectory object}
@@ -14,6 +21,8 @@ plot_traj_df_setup(trajectory, has_inv, plot_trips, timestep, distance_lims)
 \item{timestep}{A numeric, time interval between interpolated poitns}
 
 \item{distance_lims}{A vector of (minimum, maximum) distance to interpolate}
+
+\item{plot_traj_speeds}{a boolean, do we need to find speeds of the traj?}
 }
 \description{
 This function uses a trajectory object to create a DF of time, distance

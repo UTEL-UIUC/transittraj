@@ -58,9 +58,10 @@ centered to start at the same time (0 seconds)? Default is \code{FALSE}.}
 back to readable hour-minute-second time values, using the agency timezone?
 Default is \code{TRUE}.}
 
-\item{traj_color}{Optional. A color string, or a dataframe mapping an
-attribute in \code{distance_df} or \code{trip_id_performed} in \code{trajectory} to a color.
-Must contain column \code{color}. Default is \code{"coral"}.}
+\item{traj_color}{Optional. A color string, a viridis color palette
+name (see \code{option} in \code{help("scale_color_viridis")}) for trajectory
+speeds, or a dataframe mapping an attribute in \code{distance_df} or \code{trajectory}
+to a color. Must contain column \code{color}. Default is \code{"coral"}.}
 
 \item{traj_type}{Optional. A string specifying the \code{ggplot2} linetype, or a
 dataframe mapping an attribute in \code{distance_df} or \code{trip_id_performed} in
@@ -189,9 +190,16 @@ feature or trip column.
 }
 
 Note that if inputting \code{trajectory}, instead of \code{distance_df},
-\code{traj_color} and \code{traj_type} can only be mapped to \code{trip_id_performed}.
+\code{traj_type} can only be mapped to \code{trip_id_performed}.
 If using \code{distance_df}, they may be mapped to any column in \code{distance_df}
 (e.g., vehicle or operator IDs).
+
+Finally, vehicle trajectories can also be colored by their speed (slope) by
+inputting a viridis color palette name to \code{traj_color}. See \code{option} under
+\code{help("scale_color_viridis")} for a list of valid inputs. If using a color
+palette with \code{trajectory}, your interpolating function must support at least
+one derivative; if using with \code{distance_df}, your dataframe must include
+a column \code{speed}.
 }
 }
 \examples{
@@ -203,13 +211,23 @@ my_features <- data.frame(name = c("Metro Center"),
                           distance = c(24556))
 my_dist_range <- c(24000, 25000)
 
-# Run function
+# Run function: one color for trajectories
 plot_trajectory(trajectory = lineE_traj,
                 feature_distances = my_features,
                 label_field = "name",
                 label_alpha = 0.8,
                 distance_lims = my_dist_range,
                 traj_color = "indianred3",
+                center_trajectories = TRUE,
+                timestep = 1)
+
+# Run function: speed-colored trajectories
+plot_trajectory(trajectory = lineE_traj,
+                feature_distances = my_features,
+                label_field = "name",
+                label_alpha = 0.8,
+                distance_lims = my_dist_range,
+                traj_color = "viridis",
                 center_trajectories = TRUE,
                 timestep = 1)
 }

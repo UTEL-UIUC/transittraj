@@ -71,7 +71,7 @@ navbar:
       menu:
         - text: Tutorials
         - text: Crash Course
-          href: transittraj-crash-course.html
+          href: articles/transittraj-crash-course.html
         - text: Overview of Data
           href: articles/input-data-la.html
         - text: AVL Cleaning
@@ -85,5 +85,7 @@ navbar:
           href: articles/paper_cleaning.html
         - text: Signal Performance Metrics
           href: articles/paper_tspms.html
-        - text: Trajectory Accuracy
-          href: articles/paper_robustness.html
+        - text: Data Quality & Accuracy
+          href: articles/paper_evaluation.html
+        - text: Monotonic Enforcement
+          href: articles/paper_mono.html

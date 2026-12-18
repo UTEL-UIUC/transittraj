@@ -59,6 +59,39 @@ test_that("plot_trajectory: plot layers", {
     expected = 1
   )
 })
+test_that("plot_trajectory: w/ speed color", {
+
+  mono_df <- new_transittraj_data("make_monotonic")
+  traj <- get_trajectory_fun(mono_df)
+
+  # traj
+  p_1 <- plot_trajectory(trajectory = traj,
+                         traj_color = "viridis")
+  # class
+  expect_s3_class(
+    p_1,
+    class = "ggplot2::ggplot"
+  )
+  # layers: traj
+  expect_equal(
+    length(p_1$layers),
+    expected = 1
+  )
+
+  # dataframe
+  p_2 <- plot_trajectory(distance_df = mono_df,
+                         traj_color = "viridis")
+  # class
+  expect_s3_class(
+    p_2,
+    class = "ggplot2::ggplot"
+  )
+  # layers: traj
+  expect_equal(
+    length(p_2$layers),
+    expected = 1
+  )
+})
 
 # --- plot_animated_line() ---
 test_that("plot_animated_line: label validation", {

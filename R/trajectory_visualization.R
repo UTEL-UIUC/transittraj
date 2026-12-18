@@ -276,7 +276,8 @@ plot_animated_line <- function(trajectory = NULL, distance_df = NULL, plot_trips
                                   plot_trips = plot_trips,
                                   distance_lims = distance_lims,
                                   center_vehicles = center_vehicles,
-                                  convert_to_timezone = convert_to_timezone) %>%
+                                  convert_to_timezone = convert_to_timezone,
+                                  plot_traj_speeds = FALSE) %>%
     dplyr::mutate(x = 0)
   if (!is.null(feature_distances)) {
     feature_distances <- plot_feature_df_setup(feature_distances = feature_distances,
@@ -478,7 +479,8 @@ plot_animated_map <- function(shape_geometry, trajectory = NULL, distance_df = N
                                   plot_trips = plot_trips,
                                   distance_lims = distance_lims,
                                   center_vehicles = center_vehicles,
-                                  convert_to_timezone = convert_to_timezone)
+                                  convert_to_timezone = convert_to_timezone,
+                                  plot_traj_speeds = FALSE)
   if (!is.null(feature_distances)) {
     feature_distances <- plot_feature_df_setup(feature_distances = feature_distances,
                                                distance_lims = distance_lims)
@@ -795,16 +797,24 @@ plot_animated_map <- function(shape_geometry, trajectory = NULL, distance_df = N
 #' feature or trip column.
 #'
 #' Note that if inputting `trajectory`, instead of `distance_df`,
-#' `traj_color` and `traj_type` can only be mapped to `trip_id_performed`.
+#' `traj_type` can only be mapped to `trip_id_performed`.
 #' If using `distance_df`, they may be mapped to any column in `distance_df`
 #' (e.g., vehicle or operator IDs).
+#'
+#' Finally, vehicle trajectories can also be colored by their speed (slope) by
+#' inputting a viridis color palette name to `traj_color`. See `option` under
+#' `help("scale_color_viridis")` for a list of valid inputs. If using a color
+#' palette with `trajectory`, your interpolating function must support at least
+#' one derivative; if using with `distance_df`, your dataframe must include
+#' a column `speed`.
 #'
 #' @inheritParams plot_animated_line
 #' @param center_trajectories Optional. A boolean, should all trajectories be
 #' centered to start at the same time (0 seconds)? Default is `FALSE`.
-#' @param traj_color Optional. A color string, or a dataframe mapping an
-#' attribute in `distance_df` or `trip_id_performed` in `trajectory` to a color.
-#' Must contain column `color`. Default is `"coral"`.
+#' @param traj_color Optional. A color string, a viridis color palette
+#' name (see `option` in `help("scale_color_viridis")`) for trajectory
+#' speeds, or a dataframe mapping an attribute in `distance_df` or `trajectory`
+#' to a color. Must contain column `color`. Default is `"coral"`.
 #' @param traj_type Optional. A string specifying the `ggplot2` linetype, or a
 #' dataframe mapping an attribute in `distance_df` or `trip_id_performed` in
 #' `trajectory` to a linetype. Must contain column `linetype`. Default is
@@ -840,13 +850,23 @@ plot_animated_map <- function(shape_geometry, trajectory = NULL, distance_df = N
 #'                           distance = c(24556))
 #' my_dist_range <- c(24000, 25000)
 #'
-#' # Run function
+#' # Run function: one color for trajectories
 #' plot_trajectory(trajectory = lineE_traj,
 #'                 feature_distances = my_features,
 #'                 label_field = "name",
 #'                 label_alpha = 0.8,
 #'                 distance_lims = my_dist_range,
 #'                 traj_color = "indianred3",
+#'                 center_trajectories = TRUE,
+#'                 timestep = 1)
+#'
+#' # Run function: speed-colored trajectories
+#' plot_trajectory(trajectory = lineE_traj,
+#'                 feature_distances = my_features,
+#'                 label_field = "name",
+#'                 label_alpha = 0.8,
+#'                 distance_lims = my_dist_range,
+#'                 traj_color = "viridis",
 #'                 center_trajectories = TRUE,
 #'                 timestep = 1)
 plot_trajectory <- function(trajectory = NULL, distance_df = NULL, plot_trips = NULL,
@@ -865,13 +885,21 @@ plot_trajectory <- function(trajectory = NULL, distance_df = NULL, plot_trips = 
                             label_alpha = 0.6, label_pos = "left") {
 
   # --- Plotting trips & feature DF setup ---
+  # Determine whether to find speeds
+  viridis_names <- c("A", "B", "C", "D", "E", "F", "G", "H",
+                     "magma", "inferno", "plasma", "viridis",
+                     "cividis", "rocket", "mako", "turbo")
+  plot_traj_speeds <- traj_color %in% viridis_names
+
+  # Interpolate
   trips_df <- plot_trips_df_setup(trajectory = trajectory,
                                   distance_df = distance_df,
                                   timestep = timestep,
                                   plot_trips = plot_trips,
                                   distance_lims = distance_lims,
                                   center_vehicles = center_trajectories,
-                                  convert_to_timezone = convert_to_timezone)
+                                  convert_to_timezone = convert_to_timezone,
+                                  plot_traj_speeds = plot_traj_speeds)
   if (!is.null(feature_distances)) {
     feature_distances <- plot_feature_df_setup(feature_distances = feature_distances,
                                                distance_lims = distance_lims)
@@ -879,15 +907,21 @@ plot_trajectory <- function(trajectory = NULL, distance_df = NULL, plot_trips = 
 
   # --- Formatting setup ---
   # Trajectory color
-  traj_color_list <- plot_format_setup(plotting_df = trips_df,
-                                       attribute_input = traj_color,
-                                       attribute_type = "color",
-                                       attribute_name = "traj_color",
-                                       user_show_legend = traj_legend)
-  trips_df <- traj_color_list[[1]]
-  show_legend_trajcolor <- traj_color_list[[2]]
-  color_by <- traj_color_list[[3]]
-  color_vals <- traj_color_list[[4]]
+  if (plot_traj_speeds) {
+    # If plotting color scale for trajectory
+    # no need to adjust trips_df; just set color to speed column
+    color_by <- "speed"
+  } else {
+    traj_color_list <- plot_format_setup(plotting_df = trips_df,
+                                         attribute_input = traj_color,
+                                         attribute_type = "color",
+                                         attribute_name = "traj_color",
+                                         user_show_legend = traj_legend)
+    trips_df <- traj_color_list[[1]]
+    show_legend_trajcolor <- traj_color_list[[2]]
+    color_by <- traj_color_list[[3]]
+    color_vals <- traj_color_list[[4]]
+  }
   # Trajectory linetype
   traj_type_list <- plot_format_setup(plotting_df = trips_df,
                                        attribute_input = traj_type,
@@ -941,18 +975,36 @@ plot_trajectory <- function(trajectory = NULL, distance_df = NULL, plot_trips = 
   }
 
   # --- Plotting ---
-  # Create trajectory line and stop points
-  traj_plot <- ggplot2::ggplot() +
-    # Add lines
-    ggplot2::geom_line(data = trips_df,
-                       ggplot2::aes(y = distance, x = event_timestamp,
-                                    group = trip_id_performed,
-                                    color = factor(!!rlang::sym(color_by)),
-                                    linetype = factor(!!rlang::sym(traj_type_by))),
-                       linewidth = traj_width, alpha = traj_alpha) +
-    ggplot2::scale_color_manual(name = color_by,
-                                values = color_vals,
-                                guide = show_legend_trajcolor) +
+  # Trajectory: color
+  if (plot_traj_speeds) {
+    traj_plot <- ggplot2::ggplot() +
+      # if plotting by speeds: don't factor color column
+      ggplot2::geom_line(data = trips_df,
+                         ggplot2::aes(y = distance, x = event_timestamp,
+                                      group = trip_id_performed,
+                                      color = !!rlang::sym(color_by),
+                                      linetype = factor(!!rlang::sym(traj_type_by))),
+                         linewidth = traj_width, alpha = traj_alpha) +
+        ggplot2::scale_color_viridis_c(name = "Speed",
+                                       guide = "colourbar",
+                                       option = traj_color)
+
+  } else {
+    traj_plot <- ggplot2::ggplot() +
+      # if not plotting speeds: factor color column
+      ggplot2::geom_line(data = trips_df,
+                           ggplot2::aes(y = distance, x = event_timestamp,
+                                        group = trip_id_performed,
+                                        color = factor(!!rlang::sym(color_by)),
+                                        linetype = factor(!!rlang::sym(traj_type_by))),
+                           linewidth = traj_width, alpha = traj_alpha) +
+        ggplot2::scale_color_manual(name = color_by,
+                                    values = color_vals,
+                                    guide = show_legend_trajcolor)
+  }
+
+  # Trajectory: linetype
+  traj_plot <- traj_plot +
     ggplot2::scale_linetype_manual(name = traj_type_by,
                                    values = traj_type_vals,
                                    guide = show_legend_trajtype)

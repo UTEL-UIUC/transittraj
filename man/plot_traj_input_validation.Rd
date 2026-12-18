@@ -4,7 +4,13 @@
 \alias{plot_traj_input_validation}
 \title{Validates input to trajectory plotting functions.}
 \usage{
-plot_traj_input_validation(trajectory, distance_df, has_inv)
+plot_traj_input_validation(
+  trajectory,
+  distance_df,
+  has_inv,
+  max_deriv,
+  plot_traj_speeds
+)
 }
 \arguments{
 \item{trajectory}{A trajectory objcet}
@@ -13,6 +19,10 @@ plot_traj_input_validation(trajectory, distance_df, has_inv)
 and trip_id_performed}
 
 \item{has_inv}{a boolean, does the traj object have inv fun?}
+
+\item{max_deriv}{max deriv supported by traj}
+
+\item{plot_traj_speeds}{a boolean, do we need speeds?}
 }
 \value{
 Error if requirements not met.

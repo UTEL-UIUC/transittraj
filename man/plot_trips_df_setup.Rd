@@ -11,7 +11,8 @@ plot_trips_df_setup(
   timestep,
   distance_lims,
   center_vehicles,
-  convert_to_timezone
+  convert_to_timezone,
+  plot_traj_speeds
 )
 }
 \arguments{
@@ -28,6 +29,8 @@ plot_trips_df_setup(
 \item{center_vehicles}{Should vehicles be centered}
 
 \item{convert_to_timezone}{Should times be converted to timezones}
+
+\item{plot_traj_speeds}{a boolean, do we need to plot trajectory speeds?}
 }
 \value{
 plotting dataframe (trips_df)

@@ -9,9 +9,13 @@
 #' @param distance_df a DF with columns distance, event_timestamp,
 #' and trip_id_performed
 #' @param has_inv a boolean, does the traj object have inv fun?
+#' @param max_deriv max deriv supported by traj
+#' @param plot_traj_speeds a boolean, do we need speeds?
 #' @returns Error if requirements not met.
 #' @keywords internal
-plot_traj_input_validation <- function(trajectory, distance_df, has_inv) {
+plot_traj_input_validation <- function(trajectory, distance_df,
+                                       has_inv, max_deriv,
+                                       plot_traj_speeds) {
 
   if (!is.null(trajectory) & !is.null(distance_df)) {
     # - Check that both are not provided -
@@ -30,11 +34,20 @@ plot_traj_input_validation <- function(trajectory, distance_df, has_inv) {
       rlang::inform(message = "Trajectory does not contain inverse function. Interpolation will occur over entire observed time window, which may be slow.",
                     class = "inform_plottraj_input")
     }
+    # Sufficient deriv
+    if (plot_traj_speeds & (max_deriv < 1)) {
+      rlang::abort(message = "Provided trajectory does not support differentiation; cannot use a color palette for `traj_color`.",
+                   class = "error_plottraj_input")
+    }
   } else if (!is.null(distance_df)) {
 
     # - Check distance DF -
     # Check if required fields are present
-    required_fields <- c("trip_id_performed", "event_timestamp", "distance")
+    required_fields <- if (plot_traj_speeds) {
+      c("trip_id_performed", "event_timestamp", "distance", "speed")
+    } else {
+      c("trip_id_performed", "event_timestamp", "distance")
+    }
     fields_present <- required_fields %in% names(distance_df)
     if (!all(fields_present)) {
       fields_missing <- required_fields[!fields_present]
@@ -67,9 +80,18 @@ plot_traj_input_validation <- function(trajectory, distance_df, has_inv) {
 #' @param has_inv a boolean, does the traj object have inv fun?
 #' @param timestep A numeric, time interval between interpolated poitns
 #' @param distance_lims A vector of (minimum, maximum) distance to interpolate
+#' @param plot_traj_speeds a boolean, do we need to find speeds of the traj?
 #' @keywords internal
 plot_traj_df_setup <- function(trajectory, has_inv, plot_trips,
-                               timestep, distance_lims) {
+                               timestep, distance_lims,
+                               plot_traj_speeds) {
+
+  # Deriv input, based on whether we're finding speeds
+  deriv <- if (plot_traj_speeds) {
+    c(0, 1)
+  } else {
+    0
+  }
 
   if (has_inv) {
     # --- If Inverse Fun ---
@@ -86,8 +108,9 @@ plot_traj_df_setup <- function(trajectory, has_inv, plot_trips,
     interp_df <- predict.avltrajectory_group(object = trajectory,
                          trips = plot_trips,
                          distance_lims = distance_lims,
-                         timestep = timestep) %>%
-      dplyr::rename(distance = interp)
+                         timestep = timestep,
+                         deriv = deriv)
+    interp_df <- pivot_traj_interp(df = interp_df)
 
   } else {
     # --- No Inverse Fun ---
@@ -102,8 +125,9 @@ plot_traj_df_setup <- function(trajectory, has_inv, plot_trips,
     # Interpolate
     interp_df <- predict.avltrajectory_group(object = trajectory,
                          trips = plot_trips,
-                         new_times = time_seq) %>%
-      dplyr::rename(distance = interp)
+                         new_times = time_seq,
+                         deriv = deriv)
+    interp_df <- pivot_traj_interp(df = interp_df)
 
     # Filter if needed
     if (!is.null(distance_lims)) {
@@ -133,6 +157,7 @@ plot_traj_df_setup <- function(trajectory, has_inv, plot_trips,
 #' @param distance_lims Vector of (minimum, maximum) distance to plot.
 #' @param center_vehicles Should vehicles be centered
 #' @param convert_to_timezone Should times be converted to timezones
+#' @param plot_traj_speeds a boolean, do we need to plot trajectory speeds?
 #' @return plotting dataframe (trips_df)
 #' @keywords internal
 plot_trips_df_setup <- function(trajectory, distance_df,
@@ -140,17 +165,21 @@ plot_trips_df_setup <- function(trajectory, distance_df,
                                 timestep,
                                 distance_lims,
                                 center_vehicles,
-                                convert_to_timezone) {
+                                convert_to_timezone,
+                                plot_traj_speeds) {
 
   # --- Validation ---
-  if ("avltrajectory_single" %in% class(trajectory)) {
-    has_inv <- is.function(attr(trajectory, "inv_traj_fun"))
+  has_inv <- if ("avltrajectory_single" %in% class(trajectory)) {
+    is.function(attr(trajectory, "inv_traj_fun"))
   } else if ("avltrajectory_group" %in% class(trajectory)) {
-    has_inv <- is.function(attr(trajectory, "inv_traj_fun")[[1]])
+    is.function(attr(trajectory, "inv_traj_fun")[[1]])
   }
+  max_deriv <- attr(trajectory, "max_deriv")
   plot_traj_input_validation(trajectory = trajectory,
                              distance_df = distance_df,
-                             has_inv = has_inv)
+                             has_inv = has_inv,
+                             plot_traj_speeds = plot_traj_speeds,
+                             max_deriv = max_deriv)
 
   # --- Setup trips_df ---
   if (!is.null(trajectory)) {
@@ -159,7 +188,8 @@ plot_trips_df_setup <- function(trajectory, distance_df,
                                    has_inv = has_inv,
                                    plot_trips = plot_trips,
                                    distance_lims = distance_lims,
-                                   timestep = timestep)
+                                   timestep = timestep,
+                                   plot_traj_speeds = plot_traj_speeds)
   } else {
     # - Setup for Dist DF -
     trips_df <- distance_df

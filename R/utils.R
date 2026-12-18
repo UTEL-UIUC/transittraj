@@ -50,6 +50,7 @@ utils::globalVariables(c(
   "user_min_dist", "user_max_dist", "deriv", "distance_change", "speed_change",
   "is_traj", "traj_type", "max_deriv", "used_speeds", "is_inv", "inv_tol",
   "in_buffer", "geos_geom", "geometry", "monotonic_speeds",
+  "interp_0", "interp_1",
   # Exported datasets
   "lacmta_avl", "lacmta_gtfs"
   ))
@@ -356,4 +357,36 @@ new_transittraj_data <- function(func_output = NULL) {
   if (func_output == "get_trajectory_fun_single") {
     return(lineE_traj_s)
   }
+}
+
+#' Pivot a `predict()` output
+#'
+#' Internal function, not intended for external use
+#'
+#' @param df output to pivot, with max deriv of 1
+#' @return dataframe with col "distance", and potentially "speed", and one
+#' row per observation
+#' @keywords internal
+pivot_traj_interp <- function(df) {
+
+  # get max deriv in df
+  max_deriv <- max(df$deriv)
+
+  # pivot
+  if (max_deriv == 0) {
+    df_piv <- df %>%
+      dplyr::rename(distance = interp)
+  } else if (max_deriv == 1) {
+    df_piv <- df %>%
+      tidyr::pivot_wider(id_cols = c("trip_id_performed", "event_timestamp"),
+                  names_from = "deriv", names_glue = "interp_{.name}",
+                  values_from = "interp") %>%
+      dplyr::rename(distance = interp_0,
+             speed = interp_1)
+  } else {
+    rlang::abort(message = "max pivot deriv supported is 1",
+                 class = "error_traj-predict-pivot")
+  }
+
+  return(df_piv)
 }

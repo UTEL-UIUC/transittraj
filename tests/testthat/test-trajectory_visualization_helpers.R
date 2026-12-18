@@ -6,6 +6,9 @@ test_that("plot_traj_input_validation: input validation", {
                                  find_inverse_function = TRUE)
   lineE_traj_noinv <- get_trajectory_fun(distance_df = lineE_mono,
                                        find_inverse_function = FALSE)
+  lineE_traj_lin <- get_trajectory_fun(distance_df = lineE_mono,
+                                       interp_method = "linear",
+                                       use_speeds = FALSE)
 
   # --- General ---
   # No inputs
@@ -30,6 +33,12 @@ test_that("plot_traj_input_validation: input validation", {
   expect_message(
     plot_trajectory(trajectory = lineE_traj_noinv),
     class = "inform_plottraj_input"
+  )
+  # No deriv
+  expect_error(
+    plot_trajectory(trajectory = lineE_traj_lin,
+                    traj_color = "viridis"),
+    class = "error_plottraj_input"
   )
 
   # --- Dist ---
@@ -60,6 +69,13 @@ test_that("plot_traj_input_validation: input validation", {
                                      dplyr::mutate(distance = as.character(distance)))),
     class = "error_plottraj_input"
   )
+  # No speed
+  expect_error(
+    plot_trajectory(distance_df = (lineE_mono %>%
+                                     dplyr::select(-speed)),
+                    traj_color = "viridis"),
+    class = "error_plottraj_input"
+  )
 })
 
 # --- plot_traj_df_setup() ---
@@ -78,7 +94,8 @@ test_that("plot_traj_df_setup: range validation", {
                              has_inv = TRUE,
                              plot_trips = unique(lineE_mono$trip_id_performed)[1],
                              timestep = 120,
-                             distance_lims = NULL)
+                             distance_lims = NULL,
+                             plot_traj_speeds = FALSE)
   obs_range <- lineE_mono %>%
     dplyr::filter(trip_id_performed == unique(lineE_mono$trip_id_performed)[1]) %>%
     dplyr::summarize(min_dist = min(distance),
@@ -102,7 +119,8 @@ test_that("plot_traj_df_setup: range validation", {
                              has_inv = TRUE,
                              plot_trips = unique(lineE_mono$trip_id_performed)[1],
                              timestep = 10,
-                             distance_lims = test_lims)
+                             distance_lims = test_lims,
+                             plot_traj_speeds = FALSE)
   expect_equal(
     min(df_2$distance),
     expected = test_lims[1], tolerance = 100
@@ -119,7 +137,8 @@ test_that("plot_traj_df_setup: range validation", {
                                         has_inv = FALSE,
                                         plot_trips = unique(lineE_mono$trip_id_performed)[1],
                                         timestep = 5,
-                                        distance_lims = c(50000, 50200))),
+                                        distance_lims = c(50000, 50200),
+                                        plot_traj_speeds = FALSE)),
     class = "error_plottraj_input"
   )
 
@@ -128,7 +147,8 @@ test_that("plot_traj_df_setup: range validation", {
                              has_inv = FALSE,
                              plot_trips = unique(lineE_mono$trip_id_performed)[1],
                              timestep = 10,
-                             distance_lims = test_lims)
+                             distance_lims = test_lims,
+                             plot_traj_speeds = FALSE)
   expect_equal(
     min(df_3$distance),
     expected = test_lims[1], tolerance = 100
@@ -136,6 +156,55 @@ test_that("plot_traj_df_setup: range validation", {
   expect_equal(
     max(df_3$distance),
     expected = test_lims[2], tolerance = 100
+  )
+})
+test_that("plot_traj_df_setup: derivatives when needed", {
+
+  lineE_mono <- new_transittraj_data("make_monotonic")
+  lineE_traj_noinv <- get_trajectory_fun(distance_df = lineE_mono,
+                                         find_inverse_function = FALSE)
+  lineE_traj_inv <- get_trajectory_fun(distance_df = lineE_mono,
+                                       find_inverse_function = TRUE)
+
+  # --- has_inv ---
+  test_lims <- c(500, 1000)
+  df_1 <- plot_traj_df_setup(trajectory = lineE_traj_inv,
+                             has_inv = TRUE,
+                             plot_trips = unique(lineE_mono$trip_id_performed)[1],
+                             timestep = 10,
+                             distance_lims = test_lims,
+                             plot_traj_speeds = FALSE)
+  df_2 <- plot_traj_df_setup(trajectory = lineE_traj_inv,
+                             has_inv = TRUE,
+                             plot_trips = unique(lineE_mono$trip_id_performed)[1],
+                             timestep = 10,
+                             distance_lims = test_lims,
+                             plot_traj_speeds = TRUE)
+  expect_all_false(
+    "speed" %in% names(df_1)
+  )
+  expect_all_true(
+    c("distance", "speed") %in% names(df_2)
+  )
+
+  # --- no inv ---
+  df_3 <- plot_traj_df_setup(trajectory = lineE_traj_noinv,
+                             has_inv = FALSE,
+                             plot_trips = unique(lineE_mono$trip_id_performed)[1],
+                             timestep = 10,
+                             distance_lims = test_lims,
+                             plot_traj_speeds = FALSE)
+  df_4 <- plot_traj_df_setup(trajectory = lineE_traj_noinv,
+                             has_inv = FALSE,
+                             plot_trips = unique(lineE_mono$trip_id_performed)[1],
+                             timestep = 10,
+                             distance_lims = test_lims,
+                             plot_traj_speeds = TRUE)
+  expect_all_false(
+    "speed" %in% names(df_3)
+  )
+  expect_all_true(
+    c("distance", "speed") %in% names(df_4)
   )
 })
 
@@ -152,7 +221,8 @@ test_that("plot_trips_df_setup: range validation", {
     plot_trips_df_setup(distance_df = lineE_mono,
                         trajectory = NULL, plot_trips = NULL,
                         center_vehicles = FALSE, convert_to_timezone = FALSE,
-                        distance_lims = c(50000, 50200)),
+                        distance_lims = c(50000, 50200),
+                        plot_traj_speeds = FALSE),
     class = "error_plottraj_inputdata"
   )
 
@@ -161,7 +231,8 @@ test_that("plot_trips_df_setup: range validation", {
     plot_trips_df_setup(distance_df = lineE_mono,
                         trajectory = NULL, plot_trips = c("a", "b"),
                         center_vehicles = FALSE, convert_to_timezone = FALSE,
-                        distance_lims = NULL),
+                        distance_lims = NULL,
+                        plot_traj_speeds = FALSE),
     class = "error_plottraj_inputdata"
   )
 })
@@ -175,13 +246,15 @@ test_that("plot_trips_df_setup: timezones", {
     plot_trips_df_setup(distance_df = (lineE_mono %>% dplyr::mutate(event_timestamp = as.numeric(event_timestamp))),
                         trajectory = NULL, plot_trips = NULL,
                         center_vehicles = FALSE, convert_to_timezone = TRUE,
-                        distance_lims = NULL),
+                        distance_lims = NULL,
+                        plot_traj_speeds = FALSE),
     class = "warn_plottraj_inputtz"
   )
   df_1 <- plot_trips_df_setup(distance_df = lineE_mono,
                               trajectory = NULL, plot_trips = NULL,
                               center_vehicles = FALSE, convert_to_timezone = TRUE,
-                              distance_lims = NULL)
+                              distance_lims = NULL,
+                              plot_traj_speeds = FALSE)
   expect_equal(
     attr(df_1$event_timestamp, which = "tz"),
     expected = "America/Los_Angeles"
@@ -191,7 +264,8 @@ test_that("plot_trips_df_setup: timezones", {
   df_2 <- plot_trips_df_setup(trajectory = lineE_traj,
                               distance_df = NULL, plot_trips = NULL, timestep = 120,
                               center_vehicles = FALSE, convert_to_timezone = TRUE,
-                              distance_lims = NULL)
+                              distance_lims = NULL,
+                              plot_traj_speeds = FALSE)
   expect_equal(
     attr(df_2$event_timestamp, which = "tz"),
     expected = "America/Los_Angeles"
@@ -208,7 +282,8 @@ test_that("plot_trips_df_setup: vehicle centering", {
   df_3 <- plot_trips_df_setup(distance_df = lineE_mono,
                               trajectory = NULL, plot_trips = NULL,
                               center_vehicles = TRUE, convert_to_timezone = FALSE,
-                              distance_lims = NULL) %>%
+                              distance_lims = NULL,
+                              plot_traj_speeds = FALSE) %>%
     dplyr::group_by(trip_id_performed) %>%
     dplyr::summarize(start_time = min(event_timestamp))
   expect_all_equal(
@@ -220,7 +295,8 @@ test_that("plot_trips_df_setup: vehicle centering", {
   df_4 <- plot_trips_df_setup(trajectory = lineE_traj,
                               distance_df = NULL, plot_trips = NULL, timestep = 120,
                               center_vehicles = TRUE, convert_to_timezone = FALSE,
-                              distance_lims = NULL) %>%
+                              distance_lims = NULL,
+                              plot_traj_speeds = FALSE) %>%
     dplyr::group_by(trip_id_performed) %>%
     dplyr::summarize(start_time = min(event_timestamp))
   expect_all_equal(
@@ -232,7 +308,8 @@ test_that("plot_trips_df_setup: vehicle centering", {
   df_5 <- plot_trips_df_setup(trajectory = lineE_traj_s[[1]],
                               distance_df = NULL, plot_trips = NULL, timestep = 120,
                               center_vehicles = TRUE, convert_to_timezone = FALSE,
-                              distance_lims = NULL) %>%
+                              distance_lims = NULL,
+                              plot_traj_speeds = FALSE) %>%
     dplyr::group_by(trip_id_performed) %>%
     dplyr::summarize(start_time = min(event_timestamp))
   expect_all_equal(
