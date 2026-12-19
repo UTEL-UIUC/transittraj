@@ -9,12 +9,9 @@ estimate of the package’s efficiency by tracking the computation time of
 each step. We ran this code on a typical consumer laptop (HP Spectre
 x360, with a 14-core 12th-gen Core i7-12700H and 16 GB of RAM).
 
-This vignette is intended to complement our paper. Check out the full
-paper or the [package
-website](https://utel-uiuc.github.io/transittraj/articles/data-workflow-la.html)
-for a more thorough discussion of these cleaning steps. You can check
-out the raw, un-knit `Rmarkdown` code
-[here](https://obrien-ben.github.io/transittraj/articles/raw-cleaning.Rmd).
+This vignette is intended to complement our paper. Check out the [full
+paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion
+of these cleaning steps.
 
 ## Data
 

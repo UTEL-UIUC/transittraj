@@ -66,7 +66,7 @@
 
 
 
-
+<link href="paper_tspms_files/vembedr-0.1.5/css/vembedr.css" rel="stylesheet">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Estimating Signal Performance Measures Using Reconstructed Trajectories</h1>
@@ -86,8 +86,8 @@ signal performance measures presented in our Journal of Public
 Transportation paper. This demonstrates how <code>transittraj</code>’s
 <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> method for trajectory objects can easily estimate
 custom microscopic performance metrics.</p>
-<p>This vignette is intended to complement our paper. Check out the full
-paper for a more thorough discussion of this methodology.</p>
+<p>This vignette is intended to complement our paper. Check out the <a href="https://arxiv.org/abs/2608.31078" class="external-link">full paper</a> for a more
+thorough discussion of this methodology and results.</p>
 </div>
 <div class="section level2">
 <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
@@ -380,7 +380,7 @@ Here, we estimate three:</p>
 <ul>
 <li><p>Signal delay, using <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>’s
 <code>new_distances</code> input.</p></li>
-<li><p>Arrival-on-green, using <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>’s
+<li><p>Arrival-on-green (AoG), using <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>’s
 <code>distance_lims</code> and <code>timestep</code> inputs.</p></li>
 <li><p>Split failures (SF), using the same <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> call
 as AoG.</p></li>
@@ -902,7 +902,11 @@ output video to YouTube and embedded it below.</p>
 <span><span class="va">map_anim</span> <span class="op">&lt;-</span> <span class="va">map_anim</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Example Trajectories"</span><span class="op">)</span></span>
 <span><span class="va">map_anim</span></span></code></pre></div>
-<p><a href="https://github.com/user-attachments/assets/253bc04c-4efa-4dab-bb15-6ebed713114e" class="external-link uri">https://github.com/user-attachments/assets/253bc04c-4efa-4dab-bb15-6ebed713114e</a></p>
+<div class="vembedr" align="center">
+<div>
+<iframe src="https://www.youtube.com/embed/hCGx4Ki3GRM" width="533" height="300" frameborder="0" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
 <p>Finally, we’ll generate an animated line using
 <code><a href="../reference/plot_animated_line.html">plot_animated_line()</a></code>. We can use the same formatting
 parameters defined above.</p>
@@ -930,7 +934,11 @@ parameters defined above.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Example Trajectories"</span>,</span>
 <span>       y <span class="op">=</span> <span class="st">"Distance (m)"</span><span class="op">)</span></span>
 <span><span class="va">line_anim</span></span></code></pre></div>
-<p><a href="https://github.com/user-attachments/assets/469c608d-c020-417d-8a7b-14d08fdcc4e1" class="external-link uri">https://github.com/user-attachments/assets/469c608d-c020-417d-8a7b-14d08fdcc4e1</a></p>
+<div class="vembedr" align="center">
+<div>
+<iframe src="https://www.youtube.com/embed/60AkEtYd9O0" width="533" height="300" frameborder="0" allowfullscreen="" data-external="1"></iframe>
+</div>
+</div>
 </div>
 <div class="section level3">
 <h3 id="performance-metrics">Performance Metrics<a class="anchor" aria-label="anchor" href="#performance-metrics"></a>

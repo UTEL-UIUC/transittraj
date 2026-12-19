@@ -12,8 +12,9 @@ al. (2026)](https://arxiv.org/abs/2509.00119)’s original method. This
 vignette contains all code used to complete and visualize these
 analyses.
 
-This vignette is intended to complement our paper. Check out the full
-paper for a more thorough discussion of this methodology.
+This vignette is intended to complement our paper. Check out the [full
+paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion
+of this methodology and results.
 
 ## Data
 

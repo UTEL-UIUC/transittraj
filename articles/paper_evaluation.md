@@ -11,8 +11,9 @@ third, the prediction quality of fit trajectories. While we do not have
 permission to share the data used in this test, we welcome users to
 adapt the code the replicate this evaluation using their own data.
 
-This vignette is intended to complement our paper. Check out the full
-paper for a more thorough discussion of this methodology.
+This vignette is intended to complement our paper. Check out the [full
+paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion
+of this methodology and results
 
 ## Data
 

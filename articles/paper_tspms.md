@@ -9,8 +9,9 @@ paper. This demonstrates how `transittraj`’s
 trajectory objects can easily estimate custom microscopic performance
 metrics.
 
-This vignette is intended to complement our paper. Check out the full
-paper for a more thorough discussion of this methodology.
+This vignette is intended to complement our paper. Check out the [full
+paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion
+of this methodology and results.
 
 ## Data
 
@@ -309,7 +310,7 @@ estimate our signal performance measures. Here, we estimate three:
   [`predict()`](https://rdrr.io/r/stats/predict.html)’s `new_distances`
   input.
 
-- Arrival-on-green, using
+- Arrival-on-green (AoG), using
   [`predict()`](https://rdrr.io/r/stats/predict.html)’s `distance_lims`
   and `timestep` inputs.
 
@@ -877,7 +878,9 @@ map_anim <- map_anim +
 map_anim
 ```
 
-<https://github.com/user-attachments/assets/253bc04c-4efa-4dab-bb15-6ebed713114e>
+# An error occurred.
+
+Unable to execute JavaScript.
 
 Finally, we’ll generate an animated line using
 [`plot_animated_line()`](https://obrien-ben.github.io/transittraj/reference/plot_animated_line.md).
@@ -910,7 +913,9 @@ line_anim <- line_anim +
 line_anim
 ```
 
-<https://github.com/user-attachments/assets/469c608d-c020-417d-8a7b-14d08fdcc4e1>
+# An error occurred.
+
+Unable to execute JavaScript.
 
 ### Performance Metrics
 

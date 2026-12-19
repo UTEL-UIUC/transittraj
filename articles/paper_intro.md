@@ -57,7 +57,7 @@ beginner-friendly introduction to `transittraj` with open sample data,
 check out our tutorial vignettes
 ([`vignette("transittraj-crash-course")`](https://obrien-ben.github.io/transittraj/articles/transittraj-crash-course.md)).
 
-We’ve split the code used in the paper into three vignettes:
+We’ve split the code used in the paper into four vignettes:
 
 1.  [The AVL Cleaning
     Workflow](https://utel-uiuc.github.io/transittraj/articles/paper_cleaning.html).
@@ -80,7 +80,7 @@ We’ve split the code used in the paper into three vignettes:
     Section 5 (Data Quality Evaluation).
 
 4.  [Comparison of Monotonic Enforcement
-    Methods](https://utel-uiuc.github.io/transittraj/articles/paper_data_quality.html)
+    Methods](https://utel-uiuc.github.io/transittraj/articles/paper_mono.html)
     This vignette includes all code used to compare the data quality of
     forward-stepping and bidirectional monotonic enforcement algorithms,
     presented in Appendix A.
