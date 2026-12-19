@@ -83,7 +83,7 @@ anim_line <- plot_animated_line(trajectory = lineE_traj,
 # Create a place to store your file
 my_file_name <- tempfile("my_animation", fileext = ".gif")
 print(my_file_name)
-#> [1] "/tmp/RtmpZh3NNn/my_animation1d28174c7cae.gif"
+#> [1] "/tmp/RtmpFTwA0M/my_animation1c8a72201c1d.gif"
 
 # Run function: save animation locally
 if (interactive()) {
