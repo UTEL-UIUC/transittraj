@@ -6,7 +6,7 @@ title: "Comparing Forward and Bidirectional Monotonic Enforcement"
 
 In the paper, we propose an extension of [Robbenalt et al. (2026)](https://arxiv.org/abs/2509.00119)'s monotonic enforcement algorithm, implemented via `transittraj`'s `make_monotonic()` function. Appendix A of the paper compares the data quality of the proposed method to that of [Robbenalt et al. (2026)](https://arxiv.org/abs/2509.00119)'s original method. This vignette contains all code used to complete and visualize these analyses.
 
-This vignette is intended to complement our paper. Check out the full paper for a more thorough discussion of this methodology.
+This vignette is intended to complement our paper. Check out the [full paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion of this methodology and results.
 
 # Data
 

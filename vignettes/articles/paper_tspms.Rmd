@@ -6,7 +6,7 @@ title: "Estimating Signal Performance Measures Using Reconstructed Trajectories"
 
 This vignette contains all code use to estimate and visualize the signal performance measures presented in our Journal of Public Transportation paper. This demonstrates how `transittraj`'s `predict()` method for trajectory objects can easily estimate custom microscopic performance metrics.
 
-This vignette is intended to complement our paper. Check out the full paper for a more thorough discussion of this methodology.
+This vignette is intended to complement our paper. Check out the [full paper](https://arxiv.org/abs/2608.31078) for a more thorough discussion of this methodology and results.
 
 # Data
 
@@ -285,7 +285,7 @@ With our setup of spatial data complete, we can now use `transittraj` to estimat
 
   - Signal delay, using `predict()`'s `new_distances` input.
   
-  - Arrival-on-green, using `predict()`'s `distance_lims` and `timestep` inputs.
+  - Arrival-on-green (AoG), using `predict()`'s `distance_lims` and `timestep` inputs.
   
   - Split failures (SF), using the same `predict()` call as AoG.
   
@@ -808,9 +808,11 @@ map_anim <- map_anim +
 map_anim
 ```
 
-
-
-https://github.com/user-attachments/assets/253bc04c-4efa-4dab-bb15-6ebed713114e
+``` {r, echo = FALSE}
+library(vembedr)
+embed_url("https://www.youtube.com/watch?v=hCGx4Ki3GRM") %>%
+  use_align("center")
+```
 
 Finally, we'll generate an animated line using `plot_animated_line()`. We can use the same formatting parameters defined above.
 
@@ -841,9 +843,10 @@ line_anim <- line_anim +
 line_anim
 ```
 
-
-
-https://github.com/user-attachments/assets/469c608d-c020-417d-8a7b-14d08fdcc4e1
+``` {r, echo = FALSE}
+embed_url("https://www.youtube.com/watch?v=60AkEtYd9O0") %>%
+  use_align("center")
+```
 
 ## Performance Metrics
 
