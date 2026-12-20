@@ -2,18 +2,14 @@
 
 This is a package patch. In this version we have:
 
-* Added new functionality to one user input, `traj_color`, for the
-`plot_trajectory()` function. This includes:
+* Resolved bug related to unexpected data input types to `traj_color` in
+`plot_trajectory()` function:
 
-  * One new internal functions to support `plot_trajectory()`.
-  
-  * Revised test suite for the new functionality.
-  
-* One short new vignette.
+* Updated package citation info to new published paper.
 
-* Reduced length of README.
+* Updated one vignette.
 
-* Incremented package version to 1.2.1.
+* Incremented package version to 1.2.2.
 
 ## R CMD check results
 
