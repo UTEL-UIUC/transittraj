@@ -889,7 +889,11 @@ plot_trajectory <- function(trajectory = NULL, distance_df = NULL, plot_trips = 
   viridis_names <- c("A", "B", "C", "D", "E", "F", "G", "H",
                      "magma", "inferno", "plasma", "viridis",
                      "cividis", "rocket", "mako", "turbo")
-  plot_traj_speeds <- traj_color %in% viridis_names
+  plot_traj_speeds <- if(is.data.frame(traj_color)) {
+    FALSE
+  } else {
+    traj_color %in% viridis_names
+  }
 
   # Interpolate
   trips_df <- plot_trips_df_setup(trajectory = trajectory,
