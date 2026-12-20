@@ -272,7 +272,7 @@ lineE_expo <- predict(
 )
 
 head(lineE_expo, n = 4) %>%
-  knitr::kabel()
+  knitr::kable()
 ```
 
 Here, each timepoint of each trip has two rows: one for distance (`deriv = 0`),
@@ -288,7 +288,7 @@ lineE_expo_piv <- lineE_expo %>%
          speed = interp_1)
 
 head(lineE_expo_piv, n = 4) %>%
-  knitr::kabel()
+  knitr::kable()
 ```
 
 With our data in this format, there's a lot we can do. To show
