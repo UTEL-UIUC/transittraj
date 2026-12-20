@@ -271,7 +271,8 @@ lineE_expo <- predict(
   deriv = c(0, 1)
 )
 
-head(lineE_expo)
+head(lineE_expo, n = 4) %>%
+  knitr::kabel()
 ```
 
 Here, each timepoint of each trip has two rows: one for distance (`deriv = 0`),
@@ -286,7 +287,8 @@ lineE_expo_piv <- lineE_expo %>%
   rename(distance = interp_0,
          speed = interp_1)
 
-head(lineE_expo_piv)
+head(lineE_expo_piv, n = 4) %>%
+  knitr::kabel()
 ```
 
 With our data in this format, there's a lot we can do. To show
@@ -308,7 +310,10 @@ expo_stops <- lineE_expo_piv %>%
   mutate(t_stopped = n_stopped * expo_tstep) %>%
   select(trip_id_performed, t_stopped)
 
-print(expo_stops)
+expo_stops %>%
+  rename(`Trip ID` = trip_id_performed,
+         `Time Stopped (s)` = t_stopped) %>%
+  knitr::kable()
 ```
 
 It's worth noting that the polling interval on the original AVL data is only 20
