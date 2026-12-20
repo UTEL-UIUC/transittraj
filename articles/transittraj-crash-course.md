@@ -243,13 +243,13 @@ plot_trajectory(
   # Format trajectory
   traj_color = "#2f6ff8",
   traj_alpha = 0.8,
-  traj_width = 1,
+  traj_width = 1.2,
   # Add features
   feature_distances = data.frame(name = "Expo / USC",
                                  distance = expo_dist),
   feature_type = "longdash",
   feature_color = "grey45",
-  feature_width = 1,
+  feature_width = 0.8,
   feature_alpha = 0.8,
   # Label features
   label_field = "name",
@@ -264,7 +264,7 @@ plot_trajectory(
   geom_label(data = trip_df,
              aes(x = event_timestamp, y = distance - 30,
                  label = paste(sprintf(speed, fmt = "%.1f"), " m/s", sep = "")),
-             color = "navy", size = 3.3, fill = "white", alpha = 0.6)
+             color = "navy", size = 3.3, fill = "white", alpha = 0.8)
 ```
 
 ![](transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png)
