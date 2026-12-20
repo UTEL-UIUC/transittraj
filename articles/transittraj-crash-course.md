@@ -249,7 +249,7 @@ plot_trajectory(
                                  distance = expo_dist),
   feature_type = "longdash",
   feature_color = "grey45",
-  feature_width = 0.8,
+  feature_width = 1,
   feature_alpha = 0.8,
   # Label features
   label_field = "name",
@@ -260,11 +260,11 @@ plot_trajectory(
   geom_point(data = trip_df,
              aes(x = event_timestamp, y = distance),
              color = "navy", size = 3) +
-  # Add text labels for speed measurements
-  geom_text(data = trip_df,
-            aes(x = event_timestamp, y = distance - 25,
-                label = paste(sprintf(speed, fmt = "%.1f"), " m/s", sep = "")),
-            color = "navy", size = 3.5)
+  # Add labels for speed measurements
+  geom_label(data = trip_df,
+             aes(x = event_timestamp, y = distance - 30,
+                 label = paste(sprintf(speed, fmt = "%.1f"), " m/s", sep = "")),
+             color = "navy", size = 3.3, fill = "white", alpha = 0.6)
 ```
 
 ![](transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png)

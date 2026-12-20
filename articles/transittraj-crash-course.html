@@ -291,7 +291,7 @@ desired:</p>
 <span>                                 distance <span class="op">=</span> <span class="va">expo_dist</span><span class="op">)</span>,</span>
 <span>  feature_type <span class="op">=</span> <span class="st">"longdash"</span>,</span>
 <span>  feature_color <span class="op">=</span> <span class="st">"grey45"</span>,</span>
-<span>  feature_width <span class="op">=</span> <span class="fl">0.8</span>,</span>
+<span>  feature_width <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  feature_alpha <span class="op">=</span> <span class="fl">0.8</span>,</span>
 <span>  <span class="co"># Label features</span></span>
 <span>  label_field <span class="op">=</span> <span class="st">"name"</span>,</span>
@@ -302,11 +302,11 @@ desired:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">trip_df</span>,</span>
 <span>             <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">event_timestamp</span>, y <span class="op">=</span> <span class="va">distance</span><span class="op">)</span>,</span>
 <span>             color <span class="op">=</span> <span class="st">"navy"</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="co"># Add text labels for speed measurements</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">trip_df</span>,</span>
-<span>            <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">event_timestamp</span>, y <span class="op">=</span> <span class="va">distance</span> <span class="op">-</span> <span class="fl">25</span>,</span>
-<span>                label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="va">speed</span>, fmt <span class="op">=</span> <span class="st">"%.1f"</span><span class="op">)</span>, <span class="st">" m/s"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>            color <span class="op">=</span> <span class="st">"navy"</span>, size <span class="op">=</span> <span class="fl">3.5</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="co"># Add labels for speed measurements</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">trip_df</span>,</span>
+<span>             <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">event_timestamp</span>, y <span class="op">=</span> <span class="va">distance</span> <span class="op">-</span> <span class="fl">30</span>,</span>
+<span>                 label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="va">speed</span>, fmt <span class="op">=</span> <span class="st">"%.1f"</span><span class="op">)</span>, <span class="st">" m/s"</span>, sep <span class="op">=</span> <span class="st">""</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>             color <span class="op">=</span> <span class="st">"navy"</span>, size <span class="op">=</span> <span class="fl">3.3</span>, fill <span class="op">=</span> <span class="st">"white"</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span></span></code></pre></div>
 <p><img src="transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <p>We can see here how <code>transittraj</code> used both distance and
 speed observations to draw a spline which captures entire stop-and-go
