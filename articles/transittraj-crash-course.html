@@ -339,16 +339,42 @@ each new timepoint:</p>
 <span>  deriv <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lineE_expo</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   trip_id_performed event_timestamp deriv  interp</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>265.     0 <span style="text-decoration: underline;">20</span>007. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>265.     1    15.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.     0 <span style="text-decoration: underline;">20</span>014. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.     1    15.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.     0 <span style="text-decoration: underline;">20</span>022. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.     1    15.3</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lineE_expo</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">trip_id_performed</th>
+<th align="right">event_timestamp</th>
+<th align="right">deriv</th>
+<th align="right">interp</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">63383915</td>
+<td align="right">1779889265</td>
+<td align="right">0</td>
+<td align="right">20006.70042</td>
+</tr>
+<tr class="even">
+<td align="left">63383915</td>
+<td align="right">1779889265</td>
+<td align="right">1</td>
+<td align="right">15.59722</td>
+</tr>
+<tr class="odd">
+<td align="left">63383915</td>
+<td align="right">1779889266</td>
+<td align="right">0</td>
+<td align="right">20014.47029</td>
+</tr>
+<tr class="even">
+<td align="left">63383915</td>
+<td align="right">1779889266</td>
+<td align="right">1</td>
+<td align="right">15.47736</td>
+</tr>
+</tbody>
+</table>
 <p>Here, each timepoint of each trip has two rows: one for distance
 (<code>deriv = 0</code>), and one for speed (<code>deriv = 1</code>).
 This can be easier to work with if we pivot the dataframe to one row/two
@@ -361,16 +387,42 @@ columns for each timepoint:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>distance <span class="op">=</span> <span class="va">interp_0</span>,</span>
 <span>         speed <span class="op">=</span> <span class="va">interp_1</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lineE_expo_piv</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
-<span><span class="co">#&gt;   trip_id_performed event_timestamp distance speed</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>265.   <span style="text-decoration: underline;">20</span>007.  15.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.   <span style="text-decoration: underline;">20</span>014.  15.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>266.   <span style="text-decoration: underline;">20</span>022.  15.3</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>267.   <span style="text-decoration: underline;">20</span>030.  15.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>267.   <span style="text-decoration: underline;">20</span>037.  14.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 63383915              <span style="text-decoration: underline;">1</span>779<span style="text-decoration: underline;">889</span>268.   <span style="text-decoration: underline;">20</span>045.  14.7</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lineE_expo_piv</span>, n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">trip_id_performed</th>
+<th align="right">event_timestamp</th>
+<th align="right">distance</th>
+<th align="right">speed</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">63383915</td>
+<td align="right">1779889265</td>
+<td align="right">20006.70</td>
+<td align="right">15.59722</td>
+</tr>
+<tr class="even">
+<td align="left">63383915</td>
+<td align="right">1779889266</td>
+<td align="right">20014.47</td>
+<td align="right">15.47736</td>
+</tr>
+<tr class="odd">
+<td align="left">63383915</td>
+<td align="right">1779889266</td>
+<td align="right">20022.17</td>
+<td align="right">15.32794</td>
+</tr>
+<tr class="even">
+<td align="left">63383915</td>
+<td align="right">1779889267</td>
+<td align="right">20029.79</td>
+<td align="right">15.14897</td>
+</tr>
+</tbody>
+</table>
 <p>With our data in this format, there’s a lot we can do. To show one
 example, below we estimate the time each trip is stationary at the
 station. We define a stopping threshold (3 mph), then count the number
@@ -389,19 +441,54 @@ of points along the trajectory below this:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>t_stopped <span class="op">=</span> <span class="va">n_stopped</span> <span class="op">*</span> <span class="va">expo_tstep</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">trip_id_performed</span>, <span class="va">t_stopped</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">expo_stops</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 × 2</span></span></span>
-<span><span class="co">#&gt;   trip_id_performed t_stopped</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 63383915               15  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 63383917               10.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 63383991               14.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 63384002                5.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 63384022               17  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 63384063               32.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> 63384094               18.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> 63384135               27  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span> 63384143               16.5</span></span></code></pre></div>
+<span><span class="va">expo_stops</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>`Trip ID` <span class="op">=</span> <span class="va">trip_id_performed</span>,</span>
+<span>         `Time Stopped (s)` <span class="op">=</span> <span class="va">t_stopped</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Trip ID</th>
+<th align="right">Time Stopped (s)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">63383915</td>
+<td align="right">15.0</td>
+</tr>
+<tr class="even">
+<td align="left">63383917</td>
+<td align="right">10.5</td>
+</tr>
+<tr class="odd">
+<td align="left">63383991</td>
+<td align="right">14.5</td>
+</tr>
+<tr class="even">
+<td align="left">63384002</td>
+<td align="right">5.5</td>
+</tr>
+<tr class="odd">
+<td align="left">63384022</td>
+<td align="right">17.0</td>
+</tr>
+<tr class="even">
+<td align="left">63384063</td>
+<td align="right">32.5</td>
+</tr>
+<tr class="odd">
+<td align="left">63384094</td>
+<td align="right">18.5</td>
+</tr>
+<tr class="even">
+<td align="left">63384135</td>
+<td align="right">27.0</td>
+</tr>
+<tr class="odd">
+<td align="left">63384143</td>
+<td align="right">16.5</td>
+</tr>
+</tbody>
+</table>
 <p>It’s worth noting that the polling interval on the original AVL data
 is only 20 seconds; these dwells would be difficult to estimate with
 this precision without the cleaning and interpolation we performed.</p>

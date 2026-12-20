@@ -301,17 +301,16 @@ lineE_expo <- predict(
   deriv = c(0, 1)
 )
 
-head(lineE_expo)
-#> # A tibble: 6 × 4
-#>   trip_id_performed event_timestamp deriv  interp
-#>   <chr>                       <dbl> <dbl>   <dbl>
-#> 1 63383915              1779889265.     0 20007. 
-#> 2 63383915              1779889265.     1    15.6
-#> 3 63383915              1779889266.     0 20014. 
-#> 4 63383915              1779889266.     1    15.5
-#> 5 63383915              1779889266.     0 20022. 
-#> 6 63383915              1779889266.     1    15.3
+head(lineE_expo, n = 4) %>%
+  knitr::kable()
 ```
+
+| trip_id_performed | event_timestamp | deriv |      interp |
+|:------------------|----------------:|------:|------------:|
+| 63383915          |      1779889265 |     0 | 20006.70042 |
+| 63383915          |      1779889265 |     1 |    15.59722 |
+| 63383915          |      1779889266 |     0 | 20014.47029 |
+| 63383915          |      1779889266 |     1 |    15.47736 |
 
 Here, each timepoint of each trip has two rows: one for distance
 (`deriv = 0`), and one for speed (`deriv = 1`). This can be easier to
@@ -327,17 +326,16 @@ lineE_expo_piv <- lineE_expo %>%
   rename(distance = interp_0,
          speed = interp_1)
 
-head(lineE_expo_piv)
-#> # A tibble: 6 × 4
-#>   trip_id_performed event_timestamp distance speed
-#>   <chr>                       <dbl>    <dbl> <dbl>
-#> 1 63383915              1779889265.   20007.  15.6
-#> 2 63383915              1779889266.   20014.  15.5
-#> 3 63383915              1779889266.   20022.  15.3
-#> 4 63383915              1779889267.   20030.  15.1
-#> 5 63383915              1779889267.   20037.  14.9
-#> 6 63383915              1779889268.   20045.  14.7
+head(lineE_expo_piv, n = 4) %>%
+  knitr::kable()
 ```
+
+| trip_id_performed | event_timestamp | distance |    speed |
+|:------------------|----------------:|---------:|---------:|
+| 63383915          |      1779889265 | 20006.70 | 15.59722 |
+| 63383915          |      1779889266 | 20014.47 | 15.47736 |
+| 63383915          |      1779889266 | 20022.17 | 15.32794 |
+| 63383915          |      1779889267 | 20029.79 | 15.14897 |
 
 With our data in this format, there’s a lot we can do. To show one
 example, below we estimate the time each trip is stationary at the
@@ -359,20 +357,23 @@ expo_stops <- lineE_expo_piv %>%
   mutate(t_stopped = n_stopped * expo_tstep) %>%
   select(trip_id_performed, t_stopped)
 
-print(expo_stops)
-#> # A tibble: 9 × 2
-#>   trip_id_performed t_stopped
-#>   <chr>                 <dbl>
-#> 1 63383915               15  
-#> 2 63383917               10.5
-#> 3 63383991               14.5
-#> 4 63384002                5.5
-#> 5 63384022               17  
-#> 6 63384063               32.5
-#> 7 63384094               18.5
-#> 8 63384135               27  
-#> 9 63384143               16.5
+expo_stops %>%
+  rename(`Trip ID` = trip_id_performed,
+         `Time Stopped (s)` = t_stopped) %>%
+  knitr::kable()
 ```
+
+| Trip ID  | Time Stopped (s) |
+|:---------|-----------------:|
+| 63383915 |             15.0 |
+| 63383917 |             10.5 |
+| 63383991 |             14.5 |
+| 63384002 |              5.5 |
+| 63384022 |             17.0 |
+| 63384063 |             32.5 |
+| 63384094 |             18.5 |
+| 63384135 |             27.0 |
+| 63384143 |             16.5 |
 
 It’s worth noting that the polling interval on the original AVL data is
 only 20 seconds; these dwells would be difficult to estimate with this
