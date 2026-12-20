@@ -2,6 +2,8 @@
 
 ## transittraj 1.2.1
 
+CRAN release: 2026-12-19
+
 *Release: 12/18/2026*
 
 - Addition of new “crash course” vignette, providing a brief overview of

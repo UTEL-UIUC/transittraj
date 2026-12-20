@@ -22,6 +22,7 @@ library(transittraj)
 library(tidytransit)
 library(dplyr)
 library(tidyr)
+library(ggplot2)
 ```
 
 ## Input Data
@@ -182,6 +183,8 @@ trajectory plots, we can use
 Below we plot the trajectories through the Expo/USC stop south of
 downtown. We “center” the trajectories so they all enter the screen at
 the same time, allowing us to compare travel times through the stop.
+Finally, by adding the name of a color palette to `traj_color`, we can
+color the trajectories according to their speed:
 
 ``` r
 
@@ -193,15 +196,15 @@ plot_trajectory(
                     expo_dist + 300),
   timestep = 1,
   # Format trajectory
-  traj_color = "#2f6ff8",
-  traj_alpha = 0.8,
-  traj_width = 0.6,
+  traj_color = "viridis",
+  traj_alpha = 0.7,
+  traj_width = 1,
   center_trajectories = TRUE,
   # Add features
   feature_distances = data.frame(name = "Expo / USC",
                                  distance = expo_dist),
   feature_type = "longdash",
-  feature_color = "grey40",
+  feature_color = "grey45",
   feature_width = 0.8,
   feature_alpha = 0.8,
   # Label features
@@ -213,38 +216,62 @@ plot_trajectory(
 
 ![](transittraj-crash-course_files/figure-html/unnamed-chunk-9-1.png)
 
-Finally, by adding the name of a color palette to `traj_color`,
-`transittraj` will color the trajectories according to their speed, in
-distance units (here, meters) per second:
+To compare these reconstructed trajectories to our original AVL data,
+below we focus one just one of these trips and add the (uncleaned) AVL
+pings on top.
+[`plot_trajectory()`](https://obrien-ben.github.io/transittraj/reference/plot_trajectory.md)
+returns a normal `ggplot` object, so you can add additional layers as
+desired:
 
 ``` r
 
+# Choose example trip
+plot_trip <- "63383991"
+trip_df <- lineE_distances %>%
+  filter(trip_id_performed %in% plot_trip & 
+          distance >= expo_dist - 300 &
+          distance <= expo_dist + 300)
+
+# Plot
 plot_trajectory(
   # Data setup
   trajectory = lineE_traj,
   distance_lims = c(expo_dist - 300,
                     expo_dist + 300),
   timestep = 1,
+  plot_trips = plot_trip,
   # Format trajectory
-  traj_color = "viridis",
+  traj_color = "#2f6ff8",
   traj_alpha = 0.8,
-  traj_width = 0.6,
-  center_trajectories = TRUE,
+  traj_width = 1,
   # Add features
   feature_distances = data.frame(name = "Expo / USC",
                                  distance = expo_dist),
   feature_type = "longdash",
-  feature_color = "grey40",
+  feature_color = "grey45",
   feature_width = 0.8,
   feature_alpha = 0.8,
   # Label features
   label_field = "name",
   label_pos = "right",
   label_alpha = 0.9
-)
+) +
+  # Add AVL points
+  geom_point(data = trip_df,
+             aes(x = event_timestamp, y = distance),
+             color = "navy", size = 3) +
+  # Add text labels for speed measurements
+  geom_text(data = trip_df,
+            aes(x = event_timestamp, y = distance - 25,
+                label = paste(sprintf(speed, fmt = "%.1f"), " m/s", sep = "")),
+            color = "navy", size = 3.5)
 ```
 
 ![](transittraj-crash-course_files/figure-html/unnamed-chunk-10-1.png)
+
+We can see here how `transittraj` used both distance and speed
+observations to draw a spline which captures entire stop-and-go cycles
+from relatively sparse AVL data.
 
 ### Interpolation
 
